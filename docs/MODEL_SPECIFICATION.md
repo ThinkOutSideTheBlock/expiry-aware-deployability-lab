@@ -32,10 +32,14 @@ extension per claim; repeated renewal cycles are outside scope. A renewal
 request can become unnecessary if payment arrives before expiry; the request
 fee remains incurred, but no effective extension is granted.
 
-A contestation is filed after expiry and before the contestation deadline. The
-evidence-retention clock starts at the relevant operational-expiry transition;
-it is distinct from the claim issue date and payment maturity. A challenge can
-be upheld only if (a) the evidence is within the configured retention horizon,
+A contestation is filed after expiry and before the contestation deadline. For
+finite-expiry policies, the evidence-retention clock starts at the relevant
+operational-expiry transition; it is distinct from the claim issue date and
+payment maturity. `Permanent` has no expiry transition, so its configured
+archive horizon is an independent audit-retention assumption used in the
+illustrative storage-cost ledger, not an expiry-triggered timer or a measure of
+permanent ledger-state persistence. A challenge can be upheld only if (a) the
+evidence is within the configured retention horizon,
 (b) the archive is available, and (c) the merits draw passes the scenario
 threshold. The restored window starts at adjudication resolution and lasts for
 the configured renewal-extension period. A payment scheduled before the decision
@@ -136,3 +140,17 @@ by filed disputes; failed retrieval attempts still incur a request cost.
 All rate metrics use explicit denominators in the code. A zero-denominator
 case is reported as zero and should be read alongside event counts in the
 replication output.
+
+## Cost-accounting boundaries
+
+The storage-cost term is charged for the full effective archive horizon for
+every claim, whether or not a dispute is filed. Retrieval-attempt cost is
+charged per filed dispute, including failed retrievals. These are explicit
+gross resource-cost assumptions, not measured provider invoices.
+
+The issuer, holder, and archive-operator fields are partial burden proxies, not
+a complete welfare or cost-incidence model. The holder proxy includes the
+modelled value-exposure term, which is a risk proxy rather than a consumed
+resource. Adjudication cost is reported as a separate resource-cost component;
+it is not allocated to an adjudicator's private payoff. No net revenue or
+strategic pricing model is specified for the archive operator or adjudicator.

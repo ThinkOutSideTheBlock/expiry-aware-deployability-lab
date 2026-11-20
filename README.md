@@ -24,19 +24,21 @@ The simulator keeps these concepts separate. Operational expiry does not,
 within this model, extinguish the underlying debt or legal claim.
 
 The use case is motivated by tokenized receivables workflows such as issuance,
-clearing, scheduled maturity payout, default handling, and audit trails. The
-model intentionally abstracts away the specifics of any one chain or security-token framework.
+investor settlement, maturity payment scheduling, default handling, and audit
+trails. The model intentionally abstracts away the specifics of any one chain
+or security-token framework.
 
 ## Research questions
 
 - **RQ1 — Operational outcomes:** how do four expiry policies affect late
-  settlement, recovery-path availability, evidence retrieval, and service
-  disruption? Recovery-path availability is reported separately from eventual
-  payment completion.
+  settlement success and blocking, recovery-path availability, evidence
+  retrieval, and upheld contestations? Recovery-path availability is reported
+  separately from eventual payment completion.
 - **RQ2 — Enforcement placement:** how do system, contract, wallet, and service
   checks trade off assumed bypass exposure against implementation cost?
-- **RQ3 — Economic distribution:** how are renewal, contestation, archival,
-  adjudication, and delay costs distributed across stakeholders?
+- **RQ3 — Cost accounting:** how do renewal, contestation, archival,
+  adjudication, and delay components contribute to total resource cost, and
+  how do the modelled issuer, holder, and archive-operator burden proxies vary?
 - **RQ4 — Robustness:** how do conclusions change under late-settlement and
   archive stress scenarios?
 
@@ -107,20 +109,20 @@ expiry-lab --claims 1000 --seeds 2 --scenarios baseline --skip-retention-sensiti
 
 The runner writes:
 
-- `outputs/replications.csv` — one row per scenario × seed × policy × layer;
-- `outputs/summary.csv` — means and Monte Carlo standard deviations;
-- `outputs/paired_contrasts.csv` — within-seed differences for pre-specified policy contrasts;
-- `outputs/run_manifest.json` — exact run seeds, model parameters, scenario assumptions, layer assumptions, and library versions;
-- `outputs/cost_recovery_tradeoff.png` — baseline cost/recovery trade-off;
-- `outputs/bypass_by_layer.png` — baseline alternate-path acceptance rates;
-- `outputs/retention_sensitivity_replications.csv` and
-  `outputs/retention_sensitivity_summary.csv` — P3-only one-factor sweep under
+- `outputs/default/replications.csv` — one row per scenario × seed × policy × layer;
+- `outputs/default/summary.csv` — means and Monte Carlo standard deviations;
+- `outputs/default/paired_contrasts.csv` — within-seed differences for pre-specified policy contrasts;
+- `outputs/default/run_manifest.json` — exact run seeds, model parameters, scenario assumptions, layer assumptions, and library versions;
+- `outputs/default/cost_recovery_tradeoff.png` — baseline cost/recovery trade-off;
+- `outputs/default/bypass_by_layer.png` — baseline alternate-path acceptance rates;
+- `outputs/default/retention_sensitivity_replications.csv` and
+  `outputs/default/retention_sensitivity_summary.csv` — P3-only one-factor sweep under
   Archive Stress, with the same generated portfolio reused across retention
   horizons for each seed;
-- `outputs/retention_sensitivity_recovery.png` and
-  `outputs/retention_sensitivity_evidence.png` — recovery-path and evidence-
+- `outputs/default/retention_sensitivity_recovery.png` and
+  `outputs/default/retention_sensitivity_evidence.png` — recovery-path and evidence-
   retrieval response to the retention horizon;
-- `outputs/retention_sensitivity_late_settlement.png` — late-settlement response
+- `outputs/default/retention_sensitivity_late_settlement.png` — late-settlement response
   by enforcement layer during the same retention sweep.
 
 The replication CSV retains scenario, policy, enforcement layer, and random

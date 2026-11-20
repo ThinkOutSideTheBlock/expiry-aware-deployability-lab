@@ -18,13 +18,26 @@
 | A12 | Economic costs | Relative units in `config.py` | Permits stakeholder cost decomposition | Calibrate transaction, storage, labour, and delay costs |
 | A13 | Agent decisions | Logistic response to private expected payoff | Captures heterogeneity without equilibrium solving | Compare with alternative behavioural rules |
 
-Policy-specific intended evidence-retention horizons (all measured after the
-relevant operational-expiry transition) are 730 days for Permanent, 45 days
-for Hard Expiry, 120 days for Renewable, and 365 days for Contestable Recovery.
-The scenario-level archive cap can shorten these horizons; the Archive Stress
-scenario caps all at 15 days. The direct-operation attempt probability is 25%
-of policy-denied post-expiry operations. Conditional bypass probabilities are
-specified separately for each enforcement layer in `config.py`.
+Policy-specific archive-horizon parameters are 730 days for Permanent, 45
+days for Hard Expiry, 120 days for Renewable, and 365 days for Contestable
+Recovery. For finite-expiry policies, challenge-evidence age is measured from
+the relevant operational-expiry transition. Permanent has no expiry transition;
+its 730-day setting is an independent audit-archive horizon used only in the
+illustrative storage-cost ledger. It is not an operational-validity period or a
+model of permanent ledger-state persistence. The scenario-level archive cap
+can shorten these horizons; Archive Stress caps them at 15 days.
+
+The storage-cost term is charged for the full effective archive horizon for
+every claim, even when no dispute is filed. Retrieval-attempt costs are charged
+per filed dispute, including failed retrievals. These are gross resource-cost
+proxies, not measured provider invoices. The holder burden proxy also includes
+value exposure, which is a risk proxy rather than a consumed resource;
+adjudication cost is reported separately and is not assigned to an adjudicator
+private-payoff model.
+
+The direct-operation attempt probability is 25% of policy-denied post-expiry
+operations. Conditional bypass probabilities are specified separately for
+each enforcement layer in `config.py`.
 
 ## Prohibited interpretations
 

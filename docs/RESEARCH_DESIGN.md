@@ -28,16 +28,19 @@ A critical modelling distinction is maintained throughout:
 ## Research questions
 
 **RQ1 — Operational outcomes.** How do non-expiring, hard-expiry, renewable,
-and contestable-recovery policies affect late settlement, recovery-path
-availability, evidence retrieval, and service disruption?
+and contestable-recovery policies affect late-settlement success and blocking,
+recovery-path availability, evidence retrieval, and upheld contestations?
 
 **RQ2 — Enforcement placement.** How do system-, contract-, wallet-, and
 service-level checks trade off implementation cost against the probability
 that a prohibited post-expiry operation is accepted through an alternate path?
 
-**RQ3 — Economic distribution.** How are renewal, contestation, archival,
-adjudication, and delay costs distributed across the issuer, holder, archive
-operator, adjudicator, and protocol layer under alternative scenarios?
+**RQ3 — Cost accounting.** How do renewal, contestation, archival,
+adjudication, and delay components contribute to total resource cost, and how
+do the modelled issuer, holder, and archive-operator burden proxies vary across
+scenarios? The current version reports adjudication as a separate cost
+component; it does not model an adjudicator's private payoff or a complete
+stakeholder cost-incidence equilibrium.
 
 **RQ4 — Stress and robustness.** How sensitive are policy rankings to higher
 late-payment rates, weaker archive availability/retention, and longer dispute
@@ -149,6 +152,10 @@ semantic reference or bounded ledger prototype.
   rights. A post-decision retry mechanism is not yet modelled.
 - Correlation between claim risk, agent behaviour, archive failure, and
   adjudicator workload is only partially represented in this first version.
+- The cost ledger is not a full welfare or stakeholder-incidence model. Archive
+  storage is charged over the full configured horizon for all claims; issuer,
+  holder, and archive-operator fields are partial burden proxies; adjudication
+  is a separate resource-cost component rather than an adjudicator payoff.
 
 ## Completed in v0.1
 
