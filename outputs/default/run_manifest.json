@@ -1,0 +1,167 @@
+{
+  "enforcement_layer_assumptions": {
+    "contract": {
+      "bypass_probability": 0.008,
+      "description": "Smart-contract validation; lower integration cost, contract-scope boundary.",
+      "name": "contract",
+      "setup_cost_per_claim": 0.075,
+      "validation_cost_per_operation": 0.008
+    },
+    "service": {
+      "bypass_probability": 0.14,
+      "description": "Application/API validation; cheapest assumed integration, weakest boundary.",
+      "name": "service",
+      "setup_cost_per_claim": 0.02,
+      "validation_cost_per_operation": 0.003
+    },
+    "system": {
+      "bypass_probability": 0.001,
+      "description": "Native ledger/system validation; highest assumed integration overhead.",
+      "name": "system",
+      "setup_cost_per_claim": 0.12,
+      "validation_cost_per_operation": 0.01
+    },
+    "wallet": {
+      "bypass_probability": 0.055,
+      "description": "Wallet-side validation; other wallets or direct calls may bypass it.",
+      "name": "wallet",
+      "setup_cost_per_claim": 0.035,
+      "validation_cost_per_operation": 0.004
+    }
+  },
+  "interpretation": "All default assumptions are illustrative; see docs/ASSUMPTIONS.md.",
+  "library_versions": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1"
+  },
+  "model_configuration": {
+    "contestation_window_days": 30,
+    "default_expected_recovery_weight": 0.35,
+    "direct_operation_attempt_probability": 0.25,
+    "dispute_filing_delay_max_days": 45,
+    "dispute_filing_delay_min_days": 1,
+    "economic": {
+      "adjudication_cost_per_day_units": 0.015,
+      "adjudication_fixed_cost_units": 0.3,
+      "archive_storage_cost_per_claim_day": 8e-05,
+      "blocked_value_exposure_fraction": 0.35,
+      "claim_value_lognormal_sigma": 0.8,
+      "delay_cost_per_value_unit_day": 0.0015,
+      "dispute_decision_temperature": 0.5,
+      "dispute_fee_units": 0.45,
+      "evidence_retrieval_cost_units": 0.06,
+      "holder_value_capture_share": 0.2,
+      "issuer_protocol_cost_share": 0.6,
+      "issuer_value_capture_share": 0.18,
+      "median_claim_value_units": 10.0,
+      "renewal_decision_temperature": 0.25,
+      "renewal_fee_units": 0.4
+    },
+    "maturity_max_days": 90,
+    "maturity_min_days": 30,
+    "n_claims": 5000,
+    "operational_validity_after_maturity_days": 30,
+    "recovery_sla_days": 7,
+    "renewal_extension_days": 60,
+    "renewal_lead_days": 14,
+    "renewal_success_probability": 0.9,
+    "retention_days_by_policy": {
+      "contestable_recovery": 365,
+      "hard_expiry": 45,
+      "permanent": 730,
+      "renewable": 120
+    }
+  },
+  "project": "Expiry-Aware Deployability Lab for Tokenized Receivables",
+  "python_version": "3.13.5",
+  "run": {
+    "layers": [
+      "system",
+      "contract",
+      "wallet",
+      "service"
+    ],
+    "n_claims_per_replication": 5000,
+    "policies": [
+      "permanent",
+      "hard_expiry",
+      "renewable",
+      "contestable_recovery"
+    ],
+    "retention_sensitivity": {
+      "enabled": true,
+      "policy": "contestable_recovery",
+      "retention_days": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "scenario": "archive_stress"
+    },
+    "scenario_names": [
+      "archive_stress",
+      "baseline",
+      "late_settlement"
+    ],
+    "seed_values": [
+      20261119,
+      20261120,
+      20261121,
+      20261122,
+      20261123,
+      20261124,
+      20261125,
+      20261126,
+      20261127,
+      20261128
+    ]
+  },
+  "scenario_assumptions": {
+    "archive_stress": {
+      "arbiter_delay_sigma": 0.7,
+      "archive_uptime": 0.88,
+      "dispute_merit_probability": 0.65,
+      "evidence_retention_days": 15,
+      "late_payment_gamma_scale_days": 18.0,
+      "late_payment_gamma_shape": 2.0,
+      "median_arbiter_delay_days": 12.0,
+      "name": "archive_stress",
+      "p_default": 0.13,
+      "p_late": 0.22,
+      "p_on_time": 0.65
+    },
+    "baseline": {
+      "arbiter_delay_sigma": 0.55,
+      "archive_uptime": 0.99,
+      "dispute_merit_probability": 0.65,
+      "evidence_retention_days": 365,
+      "late_payment_gamma_scale_days": 18.0,
+      "late_payment_gamma_shape": 2.0,
+      "median_arbiter_delay_days": 7.0,
+      "name": "baseline",
+      "p_default": 0.13,
+      "p_late": 0.22,
+      "p_on_time": 0.65
+    },
+    "late_settlement": {
+      "arbiter_delay_sigma": 0.55,
+      "archive_uptime": 0.99,
+      "dispute_merit_probability": 0.65,
+      "evidence_retention_days": 365,
+      "late_payment_gamma_scale_days": 30.0,
+      "late_payment_gamma_shape": 2.3,
+      "median_arbiter_delay_days": 7.0,
+      "name": "late_settlement",
+      "p_default": 0.18,
+      "p_late": 0.4,
+      "p_on_time": 0.42
+    }
+  },
+  "version": "0.1.0"
+}

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Expiry-Aware Deployability Lab for Tokenized Receivables"
+message: "Please cite this work as an independent exploratory software prototype."
+type: software
+authors:
+  - family-names: Khoshakhlagh
+    given-names: Sajjad
+version: 0.1.0
+date-released: 2026-11-19
