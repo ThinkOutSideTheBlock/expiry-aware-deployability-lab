@@ -23,6 +23,13 @@ class PaymentClaimState:
     status: PaymentStatus = PaymentStatus.PENDING
     settlement_day: int | None = None
 
+    @property
+    def settlement_delay_days(self) -> int | None:
+        """Observed delay after payment maturity; ``None`` while unpaid."""
+        if self.settlement_day is None:
+            return None
+        return max(0, self.settlement_day - self.due_day)
+
 
 class PaymentSystem(SystemAdapter):
     """Owns payment status and emits settlement facts to downstream systems."""
