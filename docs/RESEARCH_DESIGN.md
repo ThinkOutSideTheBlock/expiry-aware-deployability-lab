@@ -138,7 +138,8 @@ semantic reference or bounded ledger prototype.
 ## Limitations
 
 - All probability, cost, retention, and enforcement parameters are illustrative
-  and not empirically calibrated.
+  and not empirically calibrated; the frozen defaults are catalogued in
+  [`SCENARIO_BENCHMARK_SPEC.md`](SCENARIO_BENCHMARK_SPEC.md).
 - The model abstracts away jurisdiction-specific law, insolvency priority,
   debtor identity, fraud, collateral, KYC/AML, custody, and actual settlement
   rails.

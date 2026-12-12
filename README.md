@@ -42,9 +42,11 @@ or security-token framework.
 - **RQ4 — Robustness:** how do conclusions change under late-settlement and
   archive stress scenarios?
 
-See [`docs/RESEARCH_DESIGN.md`](docs/RESEARCH_DESIGN.md) for the full research
-framing, hypotheses, method, limitations, and proposed next steps. The initial
-synthetic run is documented in [`docs/INITIAL_RESULTS.md`](docs/INITIAL_RESULTS.md),
+See [`docs/RESEARCH_DESIGN.md`](docs/RESEARCH_DESIGN.md) for the research
+framing and hypotheses. The frozen scenario, parameter, metric, and benchmark
+protocol is documented in [`docs/SCENARIO_BENCHMARK_SPEC.md`](docs/SCENARIO_BENCHMARK_SPEC.md).
+The v0.2.0 exit gate is in [`docs/V0.2.0_ACCEPTANCE_CHECKLIST.md`](docs/V0.2.0_ACCEPTANCE_CHECKLIST.md).
+The initial synthetic run is documented in [`docs/INITIAL_RESULTS.md`](docs/INITIAL_RESULTS.md),
 and source provenance is recorded in [`docs/REFERENCES.md`](docs/REFERENCES.md).
 
 ## Model matrix
@@ -85,6 +87,7 @@ ranking for any specific chain or product.
 Python 3.10 or newer is required.
 
 ```bash
+python scripts/validate_v020_spec.py  # Validate the frozen v0.2.0 benchmark artefacts
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\\Scripts\\activate
 python -m pip install -e ".[dev]"
@@ -167,20 +170,21 @@ presented as a ledger-level expiry implementation.
 6. One renewal extension is modelled; repeated renewals and concurrent disputes
    are future work.
 
-Read [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md) before interpreting any result.
+Read [`docs/SCENARIO_BENCHMARK_SPEC.md`](docs/SCENARIO_BENCHMARK_SPEC.md) before interpreting any result; it records the default assumptions, denominators, and uncertainty limits.
 
 ## Project structure
 
 ```text
 .
 ├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── ASSUMPTIONS.md
 │   ├── INITIAL_RESULTS.md
-│   ├── MODEL_SPECIFICATION.md
 │   ├── REFERENCES.md
-│   └── RESEARCH_DESIGN.md
+│   ├── RESEARCH_DESIGN.md
+│   ├── SCENARIO_BENCHMARK_SPEC.md
+│   └── V0.2.0_ACCEPTANCE_CHECKLIST.md
 ├── outputs/
+├── scripts/
+│   └── validate_v020_spec.py
 ├── src/expiry_lab/
 │   ├── config.py
 │   ├── experiment.py
