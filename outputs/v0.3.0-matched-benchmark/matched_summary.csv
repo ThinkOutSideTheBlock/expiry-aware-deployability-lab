@@ -1,0 +1,5 @@
+scenario,n_traces,cash_fact_parity_rate,renewal_effective_parity_rate,operation_permission_parity_rate,operation_permission_eligible_n,recovery_case_expectation_match_rate,evidence_retrieval_parity_rate,evidence_parity_eligible_n,decision_outcome_parity_rate,decision_parity_eligible_n,reconciliation_consistency_rate,adjudication_timing_excluded_n,pending_events_n
+overall,3840,1.0,1.0,1.0,3198,1.0,1.0,399,1.0,362,1.0,76,0
+archive_stress,1280,1.0,1.0,1.0,1113,1.0,1.0,70,1.0,35,1.0,3,0
+baseline,1280,1.0,1.0,1.0,1102,1.0,1.0,106,1.0,106,1.0,14,0
+late_settlement,1280,1.0,1.0,1.0,983,1.0,1.0,223,1.0,221,1.0,59,0

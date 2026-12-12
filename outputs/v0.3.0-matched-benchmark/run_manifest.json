@@ -1,0 +1,178 @@
+{
+  "baseline_enforcement_reference": {
+    "base_layer": "system",
+    "bypass_probability": 0.0,
+    "name": "system_no_bypass",
+    "rationale": "Disable bypass so the shared operational gate is compared directly."
+  },
+  "baseline_policy": "contestable_recovery",
+  "baseline_release": "v0.1.0",
+  "baseline_specification": "v0.2.0",
+  "benchmark": "v0.3.0_matched_baseline_replay",
+  "environment": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "python": "3.13.5"
+  },
+  "event_simulator_milestone": "v0.3.0",
+  "event_transport": {
+    "duplicate_probability": 0.0,
+    "failure_probability": 0.0,
+    "max_latency_days": 0,
+    "max_retries": 0,
+    "min_latency_days": 0,
+    "purpose": "Clean-delivery matched arm; transport faults are not injected here."
+  },
+  "generated_at_utc": "2026-12-12T23:16:10.143556+00:00",
+  "interpretation": "Synthetic, matched-input engineering replay. Exact parity is reported only for shared definitions and predeclared comparable subsets; this is not empirical validation or proof of protocol correctness.",
+  "known_non_comparable_dimensions": [
+    "v0.1 adjudicator delay is continuous/fractional-day; v0.3 adjudication is immediate after evidence response.",
+    "Operation-permission parity excludes upheld-contestation traces with payment on/after filing day because adjudication timing is not matched.",
+    "A baseline contestation filed after a cash payment may be skipped by the event runtime because recovery intake requires the local claim to remain unpaid.",
+    "The event runtime does not yet model the v0.1 probabilistic direct-path bypass or cost ledger.",
+    "The event arm replays realised v0.1 P3 decisions; it does not independently reproduce issuer/holder choice models."
+  ],
+  "matched_replay_contract": {
+    "adjudication_processing_delay_in_event_runtime": 0,
+    "event_decisions_independently_reestimated": false,
+    "same_exogenous_population_draws": true,
+    "same_realised_p3_filing_evidence_and_merit_outcomes": true,
+    "same_realised_p3_renewal_decisions": true
+  },
+  "model_configuration": {
+    "contestation_window_days": 30,
+    "default_expected_recovery_weight": 0.35,
+    "direct_operation_attempt_probability": 0.25,
+    "dispute_filing_delay_max_days": 45,
+    "dispute_filing_delay_min_days": 1,
+    "economic": {
+      "adjudication_cost_per_day_units": 0.015,
+      "adjudication_fixed_cost_units": 0.3,
+      "archive_storage_cost_per_claim_day": 8e-05,
+      "blocked_value_exposure_fraction": 0.35,
+      "claim_value_lognormal_sigma": 0.8,
+      "delay_cost_per_value_unit_day": 0.0015,
+      "dispute_decision_temperature": 0.5,
+      "dispute_fee_units": 0.45,
+      "evidence_retrieval_cost_units": 0.06,
+      "holder_value_capture_share": 0.2,
+      "issuer_protocol_cost_share": 0.6,
+      "issuer_value_capture_share": 0.18,
+      "median_claim_value_units": 10.0,
+      "renewal_decision_temperature": 0.25,
+      "renewal_fee_units": 0.4
+    },
+    "maturity_max_days": 90,
+    "maturity_min_days": 30,
+    "n_claims": 5000,
+    "operational_validity_after_maturity_days": 30,
+    "recovery_sla_days": 7,
+    "renewal_extension_days": 60,
+    "renewal_lead_days": 14,
+    "renewal_success_probability": 0.9,
+    "retention_days_by_policy": {
+      "contestable_recovery": 365,
+      "hard_expiry": 45,
+      "permanent": 730,
+      "renewable": 120
+    }
+  },
+  "sampling": {
+    "claims_per_scenario_seed": 128,
+    "expected_trace_count": 3840,
+    "population_size_per_scenario_seed": 5000,
+    "sampling": "numpy.default_rng(seed XOR 0x5F3759DF).choice without replacement",
+    "scenario_names": [
+      "archive_stress",
+      "baseline",
+      "late_settlement"
+    ],
+    "seed_values": [
+      20261119,
+      20261120,
+      20261121,
+      20261122,
+      20261123,
+      20261124,
+      20261125,
+      20261126,
+      20261127,
+      20261128
+    ]
+  },
+  "scenario_assumptions": {
+    "archive_stress": {
+      "arbiter_delay_sigma": 0.7,
+      "archive_uptime": 0.88,
+      "dispute_merit_probability": 0.65,
+      "evidence_retention_days": 15,
+      "late_payment_gamma_scale_days": 18.0,
+      "late_payment_gamma_shape": 2.0,
+      "median_arbiter_delay_days": 12.0,
+      "name": "archive_stress",
+      "p_default": 0.13,
+      "p_late": 0.22,
+      "p_on_time": 0.65
+    },
+    "baseline": {
+      "arbiter_delay_sigma": 0.55,
+      "archive_uptime": 0.99,
+      "dispute_merit_probability": 0.65,
+      "evidence_retention_days": 365,
+      "late_payment_gamma_scale_days": 18.0,
+      "late_payment_gamma_shape": 2.0,
+      "median_arbiter_delay_days": 7.0,
+      "name": "baseline",
+      "p_default": 0.13,
+      "p_late": 0.22,
+      "p_on_time": 0.65
+    },
+    "late_settlement": {
+      "arbiter_delay_sigma": 0.55,
+      "archive_uptime": 0.99,
+      "dispute_merit_probability": 0.65,
+      "evidence_retention_days": 365,
+      "late_payment_gamma_scale_days": 30.0,
+      "late_payment_gamma_shape": 2.3,
+      "median_arbiter_delay_days": 7.0,
+      "name": "late_settlement",
+      "p_default": 0.18,
+      "p_late": 0.4,
+      "p_on_time": 0.42
+    }
+  },
+  "schema_version": 2,
+  "source_branch": "feature/v0.3.0-multisystem-simulator",
+  "source_file_sha256": {
+    "scripts/run_v030_matched_benchmark.py": "e76125e18857ed3e098352322064e65f9a026775fbb154c272828d95fa4f6f82",
+    "scripts/validate_v030_matched_benchmark.py": "fec30d11f1db165de507bcd51bd3f77650136473e89f123ae00f8f0bcd2a71a9",
+    "src/expiry_lab/__init__.py": "f964106ea35e19af6891cb08479107436745c897f978ca7a0500751f5e71467e",
+    "src/expiry_lab/benchmark/__init__.py": "b08934d564186fc72ecc465743d4abc4e16e6a6e20559afb01da71fe55fb0ab1",
+    "src/expiry_lab/benchmark/matched.py": "c9f75c94d2ee814af0c548528d030e7530c27a80b65c824454809ec81b0a5cc7",
+    "src/expiry_lab/cli.py": "9f44ba2d4c150510f381c1ae43723773b5d192023540e2fc400dd391b23c814d",
+    "src/expiry_lab/config.py": "31b92940918d64546c42fa1dcf5dd96f0c65785a6aebd647c3acf0d0f8f77b47",
+    "src/expiry_lab/event_engine/__init__.py": "2ae4f591bd83660300dcedaf0fbe8b34a5b3f991d2a4eddccba0011d98757e20",
+    "src/expiry_lab/event_engine/clock.py": "fd3f61c9c1db263a6eb48a3a64ae43b5f0edf3f625cef1b276883659fa8fe25e",
+    "src/expiry_lab/event_engine/event.py": "690e65c0b0dfb3916138608d206d5471bfc18d478cab0c2c8ad0c73eab706f8c",
+    "src/expiry_lab/event_engine/loop.py": "01dfb221a278027c748a0eeeaa8bbf46277408485615699ecf02cc08fc85e6e2",
+    "src/expiry_lab/event_engine/queue.py": "4eb2a1727c62cd41ac6d9bf8d376221bf0aebf7d0f398a5da792ba7f8cf060ff",
+    "src/expiry_lab/event_engine/transport.py": "1dd9ad4effe7a147af69fd531e88106dec6e1937536b49ba3af751b0ecf2a81a",
+    "src/expiry_lab/experiment.py": "ac79e7058a887aa7fbd7a3db8b47731cf3c80865ad73a9e95e9a2ff524512aa3",
+    "src/expiry_lab/population.py": "9764bb3b50d1d7265a43e1503bd765405ede6a6a5d0c798164dd93e859845ab0",
+    "src/expiry_lab/reporting.py": "f579520edcfee71d4ee97fce54489e27b018d8f84b435ecbebfeff0040bfa2ab",
+    "src/expiry_lab/sensitivity.py": "340dc902a5c80cd36158716ca0581874834996237ae698216abf3f024a63ec9b",
+    "src/expiry_lab/simulation.py": "1727d819393988f10f2645d65b8d61cda60728a77f415ecf6ba6e3d87adf87db",
+    "src/expiry_lab/systems/__init__.py": "48a7cabdaf94cc92d77bd782ba2a6e16c3c831513d90900cb88b62e087000925",
+    "src/expiry_lab/systems/adjudication.py": "a37bf91a685aae0d995aad68e86cca8dca484e7ce5ee78d8b6fe4153c76181a1",
+    "src/expiry_lab/systems/base.py": "f595f35099af9e9f3525c56265ae035f72f510637428a5700e95c93e8994ce39",
+    "src/expiry_lab/systems/evidence_archive.py": "e3501d4b42c20937390dd9d493fed4baa76398aa67be683f7d9174e275d5ffe3",
+    "src/expiry_lab/systems/lifecycle.py": "a95024c0afaf4fff1d7c2832ea2a4c3db12ac338e40c7bd518e1be6eee64bc9a",
+    "src/expiry_lab/systems/payment.py": "068beb4863e82f89ca2e1a272557250bcb603960f38fdace5d0e0c17835f7714",
+    "src/expiry_lab/systems/reconciliation.py": "e24ba4241f68932e5a254ab9431a345b0ed67d6475d4756b9ca73721f67dbaf3",
+    "src/expiry_lab/systems/runtime.py": "13025f4fdea5f2732c3eaab3ba7e0a91c18cc73c3ffe6ca0f0547d4a7d569403",
+    "src/expiry_lab/systems/servicing.py": "e58572c5c5aff7e6f0d755433d7c0cdc1d373c805119ab36b6c516bf5a6b43f5",
+    "src/expiry_lab/systems/token_enforcement.py": "04f96dab196623b1530c972898b8d1b64df53c4ffd6085155341a0aa24e33333"
+  },
+  "source_git_commit": "e2451e2dd8b9630a1372783a6abbfa207e230d56",
+  "source_worktree_dirty": true
+}
