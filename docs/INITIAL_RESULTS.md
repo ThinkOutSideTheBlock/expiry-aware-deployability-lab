@@ -153,5 +153,5 @@ does not change policy eligibility or the underlying recovery-path semantics.
 
 The run artefacts and exact parameters are in [`../outputs/default/`](../outputs/default/),
 including the [`run manifest`](../outputs/default/run_manifest.json). See
-[`ASSUMPTIONS.md`](ASSUMPTIONS.md) and
-[`MODEL_SPECIFICATION.md`](MODEL_SPECIFICATION.md) before using these figures.
+[`SCENARIO_BENCHMARK_SPEC.md`](SCENARIO_BENCHMARK_SPEC.md) for the frozen
+parameter values, metric denominators, replication design, and interpretation limits.

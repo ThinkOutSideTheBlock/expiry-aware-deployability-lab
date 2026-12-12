@@ -25,6 +25,6 @@ that they validate the model's assumptions.
   simulation's parameter values are realistic.
 - No default probability, cost, retention horizon, or bypass probability is
   sourced from the above projects. All such values are synthetic assumptions
-  recorded in [`ASSUMPTIONS.md`](ASSUMPTIONS.md) and in each run manifest.
+  recorded in [`SCENARIO_BENCHMARK_SPEC.md`](SCENARIO_BENCHMARK_SPEC.md) and in each run manifest.
 - The prototype is not an official CIRCULA deliverable, is not integrated with
   Factora or Hedera, and does not claim protocol novelty or production readiness.
