@@ -44,6 +44,10 @@ class EventQueue:
             return None
         return self._heap[0].event
 
+    def snapshot(self) -> tuple[EventEnvelope, ...]:
+        """Return all pending envelopes in deterministic dispatch order."""
+        return tuple(entry.event for entry in sorted(self._heap))
+
     def pop_next(self) -> EventEnvelope:
         """Remove and return the next event."""
         if not self._heap:

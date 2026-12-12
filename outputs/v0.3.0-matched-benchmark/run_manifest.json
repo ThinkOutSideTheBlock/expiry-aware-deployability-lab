@@ -23,7 +23,7 @@
     "min_latency_days": 0,
     "purpose": "Clean-delivery matched arm; transport faults are not injected here."
   },
-  "generated_at_utc": "2026-12-12T22:51:47.223332+00:00",
+  "generated_at_utc": "2026-12-12T23:16:10.143556+00:00",
   "interpretation": "Synthetic, matched-input engineering replay. Exact parity is reported only for shared definitions and predeclared comparable subsets; this is not empirical validation or proof of protocol correctness.",
   "known_non_comparable_dimensions": [
     "v0.1 adjudicator delay is continuous/fractional-day; v0.3 adjudication is immediate after evidence response.",
@@ -151,12 +151,12 @@
     "src/expiry_lab/benchmark/matched.py": "c9f75c94d2ee814af0c548528d030e7530c27a80b65c824454809ec81b0a5cc7",
     "src/expiry_lab/cli.py": "9f44ba2d4c150510f381c1ae43723773b5d192023540e2fc400dd391b23c814d",
     "src/expiry_lab/config.py": "31b92940918d64546c42fa1dcf5dd96f0c65785a6aebd647c3acf0d0f8f77b47",
-    "src/expiry_lab/event_engine/__init__.py": "05946de3be6273d9febb8cf403f72dc47c9686817f3c8b9929339126f6cbfd0a",
+    "src/expiry_lab/event_engine/__init__.py": "2ae4f591bd83660300dcedaf0fbe8b34a5b3f991d2a4eddccba0011d98757e20",
     "src/expiry_lab/event_engine/clock.py": "fd3f61c9c1db263a6eb48a3a64ae43b5f0edf3f625cef1b276883659fa8fe25e",
     "src/expiry_lab/event_engine/event.py": "690e65c0b0dfb3916138608d206d5471bfc18d478cab0c2c8ad0c73eab706f8c",
-    "src/expiry_lab/event_engine/loop.py": "8014479cc9b9a97b60fe446057cd7d8c2ebf63511f12bbb8c15fbeeaee0a3026",
-    "src/expiry_lab/event_engine/queue.py": "744427b16a22e588bb447439d25245aedf390b20e7a0aa3e83bf97bfc4fbc7df",
-    "src/expiry_lab/event_engine/transport.py": "951d71fed6ca576e375c2e9026d16efe29f141e396bda7e151dac5b28d5a2555",
+    "src/expiry_lab/event_engine/loop.py": "01dfb221a278027c748a0eeeaa8bbf46277408485615699ecf02cc08fc85e6e2",
+    "src/expiry_lab/event_engine/queue.py": "4eb2a1727c62cd41ac6d9bf8d376221bf0aebf7d0f398a5da792ba7f8cf060ff",
+    "src/expiry_lab/event_engine/transport.py": "1dd9ad4effe7a147af69fd531e88106dec6e1937536b49ba3af751b0ecf2a81a",
     "src/expiry_lab/experiment.py": "ac79e7058a887aa7fbd7a3db8b47731cf3c80865ad73a9e95e9a2ff524512aa3",
     "src/expiry_lab/population.py": "9764bb3b50d1d7265a43e1503bd765405ede6a6a5d0c798164dd93e859845ab0",
     "src/expiry_lab/reporting.py": "f579520edcfee71d4ee97fce54489e27b018d8f84b435ecbebfeff0040bfa2ab",
@@ -173,6 +173,6 @@
     "src/expiry_lab/systems/servicing.py": "e58572c5c5aff7e6f0d755433d7c0cdc1d373c805119ab36b6c516bf5a6b43f5",
     "src/expiry_lab/systems/token_enforcement.py": "04f96dab196623b1530c972898b8d1b64df53c4ffd6085155341a0aa24e33333"
   },
-  "source_git_commit": "28be6ba322a9cca08c36b941ffb0d3d70f2e11aa",
+  "source_git_commit": "e2451e2dd8b9630a1372783a6abbfa207e230d56",
   "source_worktree_dirty": true
 }

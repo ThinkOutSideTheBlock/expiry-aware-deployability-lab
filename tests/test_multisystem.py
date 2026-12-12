@@ -153,3 +153,36 @@ def test_same_claim_idempotency_key_is_scoped_per_target_system() -> None:
     assert len(runtime.token_enforcement.claims) == 1
     assert len(runtime.evidence_archive.records) == 1
     assert len(runtime.adjudication.claims) == 1
+
+
+def test_internal_system_emissions_retain_failed_transport_results() -> None:
+    runtime = make_runtime()
+    issue(runtime)
+    runtime.run()
+
+    runtime.request_payment_settlement(
+        claim_id="claim-001", at=SimTime(3), request_id="settlement-with-failure"
+    )
+    runtime.transport.config = TransportConfig(
+        failure_probability=1.0, max_retries=1, seed=11
+    )
+    runtime.run(until=SimTime(3))
+
+    failed = [
+        result
+        for result in runtime.transport.transmission_history
+        if result.status.value == "failed"
+    ]
+    assert len(failed) == 2
+    assert {result.event_id for result in failed} == {
+        (
+            "payment-settlement-request:claim-001:settlement-with-failure:"
+            ":payment.settled::servicing"
+        ),
+        (
+            "payment-settlement-request:claim-001:settlement-with-failure:"
+            ":payment.settled::token_enforcement"
+        ),
+    }
+    assert all(result.retry_count == 1 for result in failed)
+    assert all(len(result.attempts) == 2 for result in failed)

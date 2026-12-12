@@ -124,6 +124,16 @@ class MessageTransport:
     def __init__(self, config: TransportConfig | None = None) -> None:
         self.config = config or TransportConfig()
         self._rng = random.Random(self.config.seed)
+        self._transmission_history: list[TransmissionResult] = []
+
+    @property
+    def transmission_history(self) -> tuple[TransmissionResult, ...]:
+        """All send outcomes, including results from internal system adapters."""
+        return tuple(self._transmission_history)
+
+    def _record(self, result: TransmissionResult) -> TransmissionResult:
+        self._transmission_history.append(result)
+        return result
 
     def send(self, event: EventEnvelope, event_loop: EventLoop) -> TransmissionResult:
         """Schedule one message, optionally with retry and duplicate delivery.
@@ -174,12 +184,14 @@ class MessageTransport:
                     )
                     continue
 
-                return TransmissionResult(
-                    event_id=event.event_id,
-                    status=TransportStatus.FAILED,
-                    attempts=tuple(attempts),
-                    delivery_time=None,
-                    duplicate_deliveries=0,
+                return self._record(
+                    TransmissionResult(
+                        event_id=event.event_id,
+                        status=TransportStatus.FAILED,
+                        attempts=tuple(attempts),
+                        delivery_time=None,
+                        duplicate_deliveries=0,
+                    )
                 )
 
             delivered_event = replace(event, scheduled_at=attempt_arrival)
@@ -204,12 +216,14 @@ class MessageTransport:
                 event_loop.schedule(replace(event, scheduled_at=duplicate_at))
                 duplicate_count = 1
 
-            return TransmissionResult(
-                event_id=event.event_id,
-                status=TransportStatus.SCHEDULED,
-                attempts=tuple(attempts),
-                delivery_time=attempt_arrival,
-                duplicate_deliveries=duplicate_count,
+            return self._record(
+                TransmissionResult(
+                    event_id=event.event_id,
+                    status=TransportStatus.SCHEDULED,
+                    attempts=tuple(attempts),
+                    delivery_time=attempt_arrival,
+                    duplicate_deliveries=duplicate_count,
+                )
             )
 
         # The range always includes at least the initial attempt. This guard is

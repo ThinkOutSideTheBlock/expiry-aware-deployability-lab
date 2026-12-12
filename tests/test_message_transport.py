@@ -57,6 +57,7 @@ def test_send_schedules_message_using_configured_latency() -> None:
     assert result.delivery_time == SimTime(3)
     assert result.attempts[0].outcome is AttemptOutcome.SCHEDULED
     assert len(loop) == 1
+    assert transport.transmission_history == (result,)
 
 
 def test_same_seed_and_configuration_reproduce_delivery_times() -> None:
@@ -143,6 +144,7 @@ def test_permanent_failure_exhausts_initial_attempt_and_retries() -> None:
     assert result.status is TransportStatus.FAILED
     assert result.delivery_time is None
     assert len(result.attempts) == 3
+    assert transport.transmission_history == (result,)
     assert result.retry_count == 2
     assert all(item.outcome is AttemptOutcome.FAILED for item in result.attempts)
     assert [item.scheduled_at for item in result.attempts] == [

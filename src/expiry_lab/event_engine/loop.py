@@ -22,6 +22,17 @@ class RunResult:
     current_time: SimTime
 
 
+@dataclass(frozen=True, slots=True)
+class DuplicateDropRecord:
+    """Message-level record for an event rejected by kernel deduplication."""
+
+    event_id: str
+    target_system: str
+    scheduled_at: SimTime
+    dropped_at: SimTime
+    reason: str
+
+
 class EventLoop:
     """Run event handlers in deterministic simulated-time order.
 
@@ -36,6 +47,17 @@ class EventLoop:
         self._handlers: dict[tuple[str, str], EventHandler] = {}
         self._processed_event_ids: set[str] = set()
         self._processed_idempotency_keys: set[tuple[str, str]] = set()
+        self._duplicate_drops: list[DuplicateDropRecord] = []
+
+    @property
+    def pending_events(self) -> tuple[EventEnvelope, ...]:
+        """Pending envelopes in their deterministic next-dispatch order."""
+        return self._queue.snapshot()
+
+    @property
+    def duplicate_drops(self) -> tuple[DuplicateDropRecord, ...]:
+        """Message-level audit of event-ID and business-key duplicate drops."""
+        return tuple(self._duplicate_drops)
 
     def register_handler(
         self,
@@ -95,6 +117,15 @@ class EventLoop:
             self.current_time = event.scheduled_at
 
             if event.event_id in self._processed_event_ids:
+                self._duplicate_drops.append(
+                    DuplicateDropRecord(
+                        event_id=event.event_id,
+                        target_system=event.target_system,
+                        scheduled_at=event.scheduled_at,
+                        dropped_at=self.current_time,
+                        reason="event_id",
+                    )
+                )
                 duplicates += 1
                 continue
 
@@ -103,6 +134,15 @@ class EventLoop:
                 idempotency_scope = (event.target_system, event.idempotency_key)
                 if idempotency_scope in self._processed_idempotency_keys:
                     self._processed_event_ids.add(event.event_id)
+                    self._duplicate_drops.append(
+                        DuplicateDropRecord(
+                            event_id=event.event_id,
+                            target_system=event.target_system,
+                            scheduled_at=event.scheduled_at,
+                            dropped_at=self.current_time,
+                            reason="idempotency_key",
+                        )
+                    )
                     duplicates += 1
                     continue
 

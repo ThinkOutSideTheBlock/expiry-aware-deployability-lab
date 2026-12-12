@@ -146,6 +146,18 @@ def test_event_loop_drops_exact_duplicate_event_id() -> None:
     assert observed == ["same-id"]
     assert result.events_processed == 1
     assert result.duplicates_dropped == 1
+    assert len(loop.duplicate_drops) == 1
+    assert loop.duplicate_drops[0].event_id == "same-id"
+    assert loop.duplicate_drops[0].reason == "event_id"
+
+
+def test_event_loop_exposes_pending_envelopes_with_delivery_times() -> None:
+    loop = EventLoop()
+    pending = make_event("pending", day=4, occurred_day=1)
+    loop.schedule(pending)
+
+    assert loop.pending_events == (pending,)
+    assert loop.pending_events[0].scheduled_at > loop.pending_events[0].occurred_at
 
 
 def test_idempotency_key_is_scoped_to_target_system() -> None:
@@ -163,6 +175,9 @@ def test_idempotency_key_is_scoped_to_target_system() -> None:
     result = loop.run()
     assert observed == [("ledger", "ledger-1"), ("archive", "archive-1")]
     assert result.duplicates_dropped == 1
+    assert len(loop.duplicate_drops) == 1
+    assert loop.duplicate_drops[0].event_id == "ledger-2"
+    assert loop.duplicate_drops[0].reason == "idempotency_key"
 
 
 def test_handler_can_schedule_follow_up_event() -> None:
