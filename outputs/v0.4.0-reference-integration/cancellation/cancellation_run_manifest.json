@@ -1,0 +1,116 @@
+{
+  "environment": {
+    "forge_version": "forge Version: 1.8.1\nCommit SHA: 982849d3140c01fd3b72905759581a132df7aa98\nBuild Timestamp: 2026-08-28T17:46:00.964391484Z (1787939160)\nBuild Profile: dist",
+    "python_version": "3.13.5",
+    "solidity_version_from_foundry_config": "0.8.28"
+  },
+  "execution": {
+    "command": [
+      "forge",
+      "test",
+      "--match-path",
+      "test/integration/vaults/V040ReferenceCancellationCallbacks.t.sol",
+      "--match-test",
+      "testReference",
+      "-vv"
+    ],
+    "fixture_injected_temporarily": true,
+    "fixture_removed_after_execution": true,
+    "forge_exit_code": 0,
+    "hub_callback_delivery": "MockCentrifugeChainDirect invokes the real SpokeHandler.requestCallback path",
+    "not_claimed": [
+      "live adapters",
+      "two-chain fork",
+      "production security",
+      "legal receivable assignment"
+    ],
+    "outbound_transport": "MockAdapter test harness",
+    "result": "PASS",
+    "test_names": [
+      "testReferenceDepositCancellationLifecycle",
+      "testReferenceRedeemCancellationLifecycle"
+    ]
+  },
+  "experiment": "Centrifuge v3.3.0 deposit/redeem cancellation callback reference fixture",
+  "fixture": {
+    "amount_base_units": 100000000,
+    "observation_keys": [
+      "deposit_cancel_pending_assets_before_cancel",
+      "deposit_cancel_cancel_pending_before_callback",
+      "deposit_cancel_outbound_message_valid",
+      "deposit_cancel_duplicate_attempt_rejected",
+      "deposit_cancel_pending_assets_after_callback",
+      "deposit_cancel_cancel_pending_after_callback",
+      "deposit_cancel_claimable_assets_before_claim",
+      "deposit_cancel_claimed_assets",
+      "deposit_cancel_user_asset_balance_after_claim",
+      "deposit_cancel_claimable_assets_after_claim",
+      "redeem_cancel_pending_shares_before_cancel",
+      "redeem_cancel_escrow_shares_before_cancel",
+      "redeem_cancel_cancel_pending_before_callback",
+      "redeem_cancel_outbound_message_valid",
+      "redeem_cancel_duplicate_attempt_rejected",
+      "redeem_cancel_pending_shares_after_callback",
+      "redeem_cancel_cancel_pending_after_callback",
+      "redeem_cancel_claimable_shares_before_claim",
+      "redeem_cancel_claimed_shares",
+      "redeem_cancel_user_share_balance_after_claim",
+      "redeem_cancel_escrow_shares_after_claim",
+      "redeem_cancel_claimable_shares_after_claim"
+    ],
+    "project_path": "experiments/centrifuge-v3.3.0-reference-integration/fixtures/V040ReferenceCancellationCallbacks.t.sol"
+  },
+  "generated_at_utc": "2026-12-13T17:16:49.408190+00:00",
+  "observations": {
+    "deposit_cancel_cancel_pending_after_callback": 0,
+    "deposit_cancel_cancel_pending_before_callback": 1,
+    "deposit_cancel_claimable_assets_after_claim": 0,
+    "deposit_cancel_claimable_assets_before_claim": 100000000,
+    "deposit_cancel_claimed_assets": 100000000,
+    "deposit_cancel_duplicate_attempt_rejected": 1,
+    "deposit_cancel_outbound_message_valid": 1,
+    "deposit_cancel_pending_assets_after_callback": 0,
+    "deposit_cancel_pending_assets_before_cancel": 100000000,
+    "deposit_cancel_user_asset_balance_after_claim": 100000000,
+    "redeem_cancel_cancel_pending_after_callback": 0,
+    "redeem_cancel_cancel_pending_before_callback": 1,
+    "redeem_cancel_claimable_shares_after_claim": 0,
+    "redeem_cancel_claimable_shares_before_claim": 100000000,
+    "redeem_cancel_claimed_shares": 100000000,
+    "redeem_cancel_duplicate_attempt_rejected": 1,
+    "redeem_cancel_escrow_shares_after_claim": 0,
+    "redeem_cancel_escrow_shares_before_cancel": 100000000,
+    "redeem_cancel_outbound_message_valid": 1,
+    "redeem_cancel_pending_shares_after_callback": 0,
+    "redeem_cancel_pending_shares_before_cancel": 100000000,
+    "redeem_cancel_user_share_balance_after_claim": 100000000
+  },
+  "protocol": {
+    "commit": "051718ed55e3db59ed713596441e1dc837b8d461",
+    "local_checkout_path": "intentionally not recorded",
+    "repository": "https://github.com/centrifuge/protocol",
+    "tag": "v3.3.0"
+  },
+  "schema_version": "0.1.0",
+  "source_sha256": {
+    "foundry.toml": "6b661ec42bc595fd988d6ca9e6fb9ed9c382a28c205dc04522b23f1aa8483085",
+    "src/core/spoke/Spoke.sol": "a47768c3c07376db890ba522aee84630c21bdbae77cf62d00bd76e8137c6ecd0",
+    "src/core/spoke/SpokeHandler.sol": "46c09ed099ab0fdfa841a56c7b5945def330d4e03615e0a181362700bc2f4457",
+    "src/core/spoke/SpokeRegistry.sol": "92d6d5c625749dd066bc708ddd12a66c90243db8bd1735ee913be1a4d8056488",
+    "src/vaults/AsyncRequestManager.sol": "4a67272d359ebb5782b850aba0df4b8a8a10c81a2a98faa25cdc9dfec7294867",
+    "src/vaults/AsyncVault.sol": "1f04aaf06c00ea21471f52885650c2243f33cc49e0011fb7e7dbb13e2cbcf745",
+    "src/vaults/BaseVaults.sol": "4885816096cadafc79766ccf756ec1e585beefba6e2515b46e96a05511f1fa56",
+    "src/vaults/interfaces/IVaultManagers.sol": "5cc016b7815d1c2dc6fbdfc6c494f42fbcbcb22f5a5e38fa4f469fffde76a43b",
+    "src/vaults/libraries/RequestCallbackMessageLib.sol": "6578fb7db31aa26b311708e41045d91885dfa02b7c7d60069a7a68a751584ae0",
+    "src/vaults/libraries/RequestMessageLib.sol": "9df30e51621477379c68a87d62f8f38a5ae8dab5f619d4ff201dad1ac5ffbfad",
+    "test/integration/Integration.t.sol": "a3312224611b352203db94d4f59d01219469e7cefb69d5838b9089ee1d4cd6e1",
+    "test/integration/vaults/Deposit.t.sol": "a06cefabd0b070edca688b9a4e5a9c6eb50994e5b1ce1f7e6564f5cb282adcc8",
+    "test/integration/vaults/Redeem.t.sol": "5d684ff141d7ffca77559e073867cfda8f9659873382e5c26e19ffdf915b5750",
+    "test/integration/vaults/V040ReferenceCancellationCallbacks.t.sol": "e3b0c0c6ab0f756804e99dcab5ebe331fde2d8bea66f6f34ce2721a9eea26228",
+    "test/integration/vaults/VaultBaseTest.sol": "c882dcd6f038d2d2f5286b759e1ab8bd184f709f2f9b91279e2da91fdba0b029"
+  },
+  "validation": {
+    "foundry_log_sha256": "7299ba7298f3cbcd5b8a426dd3f1a81efbfc9f8cb815995dbab98074e3d71e7a",
+    "observation_invariants": "PASS"
+  }
+}

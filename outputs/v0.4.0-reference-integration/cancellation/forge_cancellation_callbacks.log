@@ -1,0 +1,36 @@
+Compiling 1 files with Solc 0.8.28
+Solc 0.8.28 finished in 12.26s
+Compiler run successful!
+
+Ran 2 tests for test/integration/vaults/V040ReferenceCancellationCallbacks.t.sol:V040ReferenceCancellationCallbacks
+[PASS] testReferenceDepositCancellationLifecycle() (gas: 8217372)
+Logs:
+  REFOBS|deposit_cancel_pending_assets_before_cancel| 100000000
+  REFOBS|deposit_cancel_cancel_pending_before_callback| 1
+  REFOBS|deposit_cancel_outbound_message_valid| 1
+  REFOBS|deposit_cancel_duplicate_attempt_rejected| 1
+  REFOBS|deposit_cancel_pending_assets_after_callback| 0
+  REFOBS|deposit_cancel_cancel_pending_after_callback| 0
+  REFOBS|deposit_cancel_claimable_assets_before_claim| 100000000
+  REFOBS|deposit_cancel_claimed_assets| 100000000
+  REFOBS|deposit_cancel_user_asset_balance_after_claim| 100000000
+  REFOBS|deposit_cancel_claimable_assets_after_claim| 0
+
+[PASS] testReferenceRedeemCancellationLifecycle() (gas: 9491504)
+Logs:
+  REFOBS|redeem_cancel_pending_shares_before_cancel| 100000000
+  REFOBS|redeem_cancel_escrow_shares_before_cancel| 100000000
+  REFOBS|redeem_cancel_cancel_pending_before_callback| 1
+  REFOBS|redeem_cancel_outbound_message_valid| 1
+  REFOBS|redeem_cancel_duplicate_attempt_rejected| 1
+  REFOBS|redeem_cancel_pending_shares_after_callback| 0
+  REFOBS|redeem_cancel_cancel_pending_after_callback| 0
+  REFOBS|redeem_cancel_claimable_shares_before_claim| 100000000
+  REFOBS|redeem_cancel_claimed_shares| 100000000
+  REFOBS|redeem_cancel_user_share_balance_after_claim| 100000000
+  REFOBS|redeem_cancel_escrow_shares_after_claim| 0
+  REFOBS|redeem_cancel_claimable_shares_after_claim| 0
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 52.90ms (11.11ms CPU time)
+
+Ran 1 test suite in 57.83ms (52.90ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

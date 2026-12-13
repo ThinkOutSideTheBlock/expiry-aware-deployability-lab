@@ -1,0 +1,208 @@
+{
+  "fixture_amount_base_units": 100000000,
+  "normalized_reference_facts": [
+    {
+      "observation_key": "deposit_cancel_pending_assets_before_cancel",
+      "phase": "cancel_request",
+      "raw_value": 100000000,
+      "reference_surface": "AsyncVault.cancelDepositRequest / AsyncRequestManager.cancelDepositRequest",
+      "sequence": 1,
+      "unit": "asset_base_units"
+    },
+    {
+      "observation_key": "deposit_cancel_cancel_pending_before_callback",
+      "phase": "cancel_request",
+      "raw_value": 1,
+      "reference_surface": "AsyncVault.cancelDepositRequest / AsyncRequestManager.cancelDepositRequest",
+      "sequence": 2,
+      "unit": "boolean_or_count"
+    },
+    {
+      "observation_key": "deposit_cancel_outbound_message_valid",
+      "phase": "cancel_request",
+      "raw_value": 1,
+      "reference_surface": "AsyncVault.cancelDepositRequest / AsyncRequestManager.cancelDepositRequest",
+      "sequence": 3,
+      "unit": "boolean_or_count"
+    },
+    {
+      "observation_key": "deposit_cancel_duplicate_attempt_rejected",
+      "phase": "cancel_request",
+      "raw_value": 1,
+      "reference_surface": "AsyncVault.cancelDepositRequest / AsyncRequestManager.cancelDepositRequest",
+      "sequence": 4,
+      "unit": "boolean_or_count"
+    },
+    {
+      "observation_key": "deposit_cancel_pending_assets_after_callback",
+      "phase": "cancel_callback",
+      "raw_value": 0,
+      "reference_surface": "AsyncRequestManager.fulfillDepositRequest / SpokeHandler.requestCallback",
+      "sequence": 5,
+      "unit": "asset_base_units"
+    },
+    {
+      "observation_key": "deposit_cancel_cancel_pending_after_callback",
+      "phase": "cancel_callback",
+      "raw_value": 0,
+      "reference_surface": "AsyncRequestManager.fulfillDepositRequest / SpokeHandler.requestCallback",
+      "sequence": 6,
+      "unit": "boolean_or_count"
+    },
+    {
+      "observation_key": "deposit_cancel_claimable_assets_before_claim",
+      "phase": "refund_claim",
+      "raw_value": 100000000,
+      "reference_surface": "AsyncVault.claimCancelDepositRequest / AsyncRequestManager.claimCancelDepositRequest",
+      "sequence": 7,
+      "unit": "asset_base_units"
+    },
+    {
+      "observation_key": "deposit_cancel_claimed_assets",
+      "phase": "refund_claim",
+      "raw_value": 100000000,
+      "reference_surface": "AsyncVault.claimCancelDepositRequest / AsyncRequestManager.claimCancelDepositRequest",
+      "sequence": 8,
+      "unit": "asset_base_units"
+    },
+    {
+      "observation_key": "deposit_cancel_user_asset_balance_after_claim",
+      "phase": "refund_claim",
+      "raw_value": 100000000,
+      "reference_surface": "AsyncVault.claimCancelDepositRequest / AsyncRequestManager.claimCancelDepositRequest",
+      "sequence": 9,
+      "unit": "asset_base_units"
+    },
+    {
+      "observation_key": "deposit_cancel_claimable_assets_after_claim",
+      "phase": "refund_claim",
+      "raw_value": 0,
+      "reference_surface": "AsyncVault.claimCancelDepositRequest / AsyncRequestManager.claimCancelDepositRequest",
+      "sequence": 10,
+      "unit": "asset_base_units"
+    },
+    {
+      "observation_key": "redeem_cancel_pending_shares_before_cancel",
+      "phase": "cancel_request",
+      "raw_value": 100000000,
+      "reference_surface": "BaseAsyncRedeemVault.cancelRedeemRequest / AsyncRequestManager.cancelRedeemRequest",
+      "sequence": 11,
+      "unit": "share_base_units"
+    },
+    {
+      "observation_key": "redeem_cancel_escrow_shares_before_cancel",
+      "phase": "cancel_request",
+      "raw_value": 100000000,
+      "reference_surface": "BaseAsyncRedeemVault.cancelRedeemRequest / AsyncRequestManager.cancelRedeemRequest",
+      "sequence": 12,
+      "unit": "share_base_units"
+    },
+    {
+      "observation_key": "redeem_cancel_cancel_pending_before_callback",
+      "phase": "cancel_request",
+      "raw_value": 1,
+      "reference_surface": "BaseAsyncRedeemVault.cancelRedeemRequest / AsyncRequestManager.cancelRedeemRequest",
+      "sequence": 13,
+      "unit": "boolean_or_count"
+    },
+    {
+      "observation_key": "redeem_cancel_outbound_message_valid",
+      "phase": "cancel_request",
+      "raw_value": 1,
+      "reference_surface": "BaseAsyncRedeemVault.cancelRedeemRequest / AsyncRequestManager.cancelRedeemRequest",
+      "sequence": 14,
+      "unit": "boolean_or_count"
+    },
+    {
+      "observation_key": "redeem_cancel_duplicate_attempt_rejected",
+      "phase": "cancel_request",
+      "raw_value": 1,
+      "reference_surface": "BaseAsyncRedeemVault.cancelRedeemRequest / AsyncRequestManager.cancelRedeemRequest",
+      "sequence": 15,
+      "unit": "boolean_or_count"
+    },
+    {
+      "observation_key": "redeem_cancel_pending_shares_after_callback",
+      "phase": "cancel_callback",
+      "raw_value": 0,
+      "reference_surface": "AsyncRequestManager.fulfillRedeemRequest / SpokeHandler.requestCallback",
+      "sequence": 16,
+      "unit": "share_base_units"
+    },
+    {
+      "observation_key": "redeem_cancel_cancel_pending_after_callback",
+      "phase": "cancel_callback",
+      "raw_value": 0,
+      "reference_surface": "AsyncRequestManager.fulfillRedeemRequest / SpokeHandler.requestCallback",
+      "sequence": 17,
+      "unit": "boolean_or_count"
+    },
+    {
+      "observation_key": "redeem_cancel_claimable_shares_before_claim",
+      "phase": "refund_claim",
+      "raw_value": 100000000,
+      "reference_surface": "AsyncVault.claimCancelRedeemRequest / AsyncRequestManager.claimCancelRedeemRequest",
+      "sequence": 18,
+      "unit": "share_base_units"
+    },
+    {
+      "observation_key": "redeem_cancel_claimed_shares",
+      "phase": "refund_claim",
+      "raw_value": 100000000,
+      "reference_surface": "AsyncVault.claimCancelRedeemRequest / AsyncRequestManager.claimCancelRedeemRequest",
+      "sequence": 19,
+      "unit": "share_base_units"
+    },
+    {
+      "observation_key": "redeem_cancel_user_share_balance_after_claim",
+      "phase": "refund_claim",
+      "raw_value": 100000000,
+      "reference_surface": "AsyncVault.claimCancelRedeemRequest / AsyncRequestManager.claimCancelRedeemRequest",
+      "sequence": 20,
+      "unit": "share_base_units"
+    },
+    {
+      "observation_key": "redeem_cancel_escrow_shares_after_claim",
+      "phase": "refund_claim",
+      "raw_value": 0,
+      "reference_surface": "AsyncVault.claimCancelRedeemRequest / AsyncRequestManager.claimCancelRedeemRequest",
+      "sequence": 21,
+      "unit": "share_base_units"
+    },
+    {
+      "observation_key": "redeem_cancel_claimable_shares_after_claim",
+      "phase": "refund_claim",
+      "raw_value": 0,
+      "reference_surface": "AsyncVault.claimCancelRedeemRequest / AsyncRequestManager.claimCancelRedeemRequest",
+      "sequence": 22,
+      "unit": "share_base_units"
+    }
+  ],
+  "observations": {
+    "deposit_cancel_cancel_pending_after_callback": 0,
+    "deposit_cancel_cancel_pending_before_callback": 1,
+    "deposit_cancel_claimable_assets_after_claim": 0,
+    "deposit_cancel_claimable_assets_before_claim": 100000000,
+    "deposit_cancel_claimed_assets": 100000000,
+    "deposit_cancel_duplicate_attempt_rejected": 1,
+    "deposit_cancel_outbound_message_valid": 1,
+    "deposit_cancel_pending_assets_after_callback": 0,
+    "deposit_cancel_pending_assets_before_cancel": 100000000,
+    "deposit_cancel_user_asset_balance_after_claim": 100000000,
+    "redeem_cancel_cancel_pending_after_callback": 0,
+    "redeem_cancel_cancel_pending_before_callback": 1,
+    "redeem_cancel_claimable_shares_after_claim": 0,
+    "redeem_cancel_claimable_shares_before_claim": 100000000,
+    "redeem_cancel_claimed_shares": 100000000,
+    "redeem_cancel_duplicate_attempt_rejected": 1,
+    "redeem_cancel_escrow_shares_after_claim": 0,
+    "redeem_cancel_escrow_shares_before_cancel": 100000000,
+    "redeem_cancel_outbound_message_valid": 1,
+    "redeem_cancel_pending_shares_after_callback": 0,
+    "redeem_cancel_pending_shares_before_cancel": 100000000,
+    "redeem_cancel_user_share_balance_after_claim": 100000000
+  },
+  "protocol_commit": "051718ed55e3db59ed713596441e1dc837b8d461",
+  "protocol_tag": "v3.3.0",
+  "validation": "PASS"
+}
