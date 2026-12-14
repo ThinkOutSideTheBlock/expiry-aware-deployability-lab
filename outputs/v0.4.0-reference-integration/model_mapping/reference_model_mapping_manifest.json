@@ -1,0 +1,32 @@
+{
+  "architectural_correspondence_count": 5,
+  "mapping_counts": {
+    "DIRECT": 0,
+    "NO_EQUIVALENT": 81,
+    "PARTIAL": 0
+  },
+  "model_git_head_at_generation": "f893ae2e59bd0c7f53c222ae36a3ccc934a27f87",
+  "observation_count": 81,
+  "outputs": [
+    "reference_model_mapping.json",
+    "reference_observation_mapping.csv",
+    "REFERENCE_MODEL_MAPPING_RESULT.md"
+  ],
+  "protocol_commit": "051718ed55e3db59ed713596441e1dc837b8d461",
+  "schema_version": "1.0.0",
+  "scope": "Static source/observation mapping; no behavioural conformance asserted.",
+  "source_sha256": {
+    "src/expiry_lab/event_engine/event.py": "690e65c0b0dfb3916138608d206d5471bfc18d478cab0c2c8ad0c73eab706f8c",
+    "src/expiry_lab/reference_integration/cancellation.py": "1543cb5e590150e7cc5cf89056711bfc76b70c355b3c7acf8a3cb22d696cfb85",
+    "src/expiry_lab/reference_integration/observations.py": "3b098aab2316fada769c603a90aded9cab6f6dcae2d9ba33ef669dee13c5776b",
+    "src/expiry_lab/reference_integration/partial_fulfillment.py": "0cb86cfcfeaa8f847f5c747a6f963507e91de9ece14db320c152a2af2c126a6c",
+    "src/expiry_lab/systems/base.py": "f595f35099af9e9f3525c56265ae035f72f510637428a5700e95c93e8994ce39",
+    "src/expiry_lab/systems/lifecycle.py": "a95024c0afaf4fff1d7c2832ea2a4c3db12ac338e40c7bd518e1be6eee64bc9a",
+    "src/expiry_lab/systems/payment.py": "068beb4863e82f89ca2e1a272557250bcb603960f38fdace5d0e0c17835f7714",
+    "src/expiry_lab/systems/reconciliation.py": "e24ba4241f68932e5a254ab9431a345b0ed67d6475d4756b9ca73721f67dbaf3",
+    "src/expiry_lab/systems/runtime.py": "13025f4fdea5f2732c3eaab3ba7e0a91c18cc73c3ffe6ca0f0547d4a7d569403",
+    "src/expiry_lab/systems/servicing.py": "e58572c5c5aff7e6f0d755433d7c0cdc1d373c805119ab36b6c516bf5a6b43f5",
+    "src/expiry_lab/systems/token_enforcement.py": "04f96dab196623b1530c972898b8d1b64df53c4ffd6085155341a0aa24e33333"
+  },
+  "validation": "PASS"
+}
