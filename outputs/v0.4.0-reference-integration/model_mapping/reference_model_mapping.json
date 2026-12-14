@@ -131,7 +131,7 @@
   ],
   "model": {
     "baseline": "v0.3.0 multi-system receivables lifecycle simulator",
-    "git_head_at_generation": "f893ae2e59bd0c7f53c222ae36a3ccc934a27f87",
+    "git_head_at_generation": "4a145d650d64a812187b917fc19d24c8731f00b8",
     "scope_note": "Receivables lifecycle simulator; not a Centrifuge asynchronous vault simulator."
   },
   "observations": [
