@@ -1,0 +1,89 @@
+{
+  "environment": {
+    "forge_version": "forge Version: 1.8.1\nCommit SHA: 982849d3140c01fd3b72905759581a132df7aa98\nBuild Timestamp: 2026-08-28T17:46:00.964391484Z (1787939160)\nBuild Profile: dist",
+    "python_version": "3.13.5",
+    "solidity_version_from_foundry_config": "0.8.28"
+  },
+  "execution": {
+    "command": [
+      "forge",
+      "test",
+      "--match-path",
+      "test/integration/vaults/V040ReferenceAsyncRedeemLifecycle.t.sol",
+      "--match-test",
+      "testReferenceAsyncRedeemLifecycle",
+      "-vv"
+    ],
+    "fixture_injected_temporarily": true,
+    "fixture_removed_after_execution": true,
+    "forge_exit_code": 0,
+    "hub_side_execution": "simulated by MockCentrifugeChainDirect; not a real two-chain fork",
+    "outbound_transport": "MockAdapter test harness",
+    "result": "PASS",
+    "test_name": "testReferenceAsyncRedeemLifecycle"
+  },
+  "experiment": "v0.4.0 Centrifuge v3.3.0 spoke-side async redeem reference fixture",
+  "fixture": {
+    "amount_base_units": 100000000,
+    "observation_keys": [
+      "deposit_claimed_shares",
+      "deposit_pending_assets",
+      "redeem_request_pending_shares",
+      "redeem_request_escrow_shares",
+      "redeem_request_max_withdraw",
+      "redeem_fulfilled_pending_shares",
+      "redeem_fulfilled_max_withdraw",
+      "redeem_fulfilled_max_redeem",
+      "redeem_fulfilled_escrow_shares",
+      "redeem_fulfilled_reserved_assets",
+      "claim_user_asset_balance",
+      "claim_remaining_max_withdraw",
+      "claim_remaining_max_redeem",
+      "claim_user_share_balance"
+    ],
+    "path": "experiments/centrifuge-v3.3.0-reference-integration/fixtures/V040ReferenceAsyncRedeemLifecycle.t.sol"
+  },
+  "generated_at_utc": "2026-12-13T13:49:09.480936+00:00",
+  "observations": {
+    "claim_remaining_max_redeem": 0,
+    "claim_remaining_max_withdraw": 0,
+    "claim_user_asset_balance": 100000000,
+    "claim_user_share_balance": 0,
+    "deposit_claimed_shares": 100000000,
+    "deposit_pending_assets": 0,
+    "redeem_fulfilled_escrow_shares": 0,
+    "redeem_fulfilled_max_redeem": 100000000,
+    "redeem_fulfilled_max_withdraw": 100000000,
+    "redeem_fulfilled_pending_shares": 0,
+    "redeem_fulfilled_reserved_assets": 100000000,
+    "redeem_request_escrow_shares": 100000000,
+    "redeem_request_max_withdraw": 0,
+    "redeem_request_pending_shares": 100000000
+  },
+  "protocol": {
+    "commit": "051718ed55e3db59ed713596441e1dc837b8d461",
+    "local_checkout_path": "intentionally not recorded",
+    "repository": "https://github.com/centrifuge/protocol",
+    "tag": "v3.3.0"
+  },
+  "schema_version": "0.1.0",
+  "source_sha256": {
+    "foundry.toml": "6b661ec42bc595fd988d6ca9e6fb9ed9c382a28c205dc04522b23f1aa8483085",
+    "src/core/spoke/Spoke.sol": "a47768c3c07376db890ba522aee84630c21bdbae77cf62d00bd76e8137c6ecd0",
+    "src/core/spoke/SpokeHandler.sol": "46c09ed099ab0fdfa841a56c7b5945def330d4e03615e0a181362700bc2f4457",
+    "src/core/spoke/SpokeRegistry.sol": "92d6d5c625749dd066bc708ddd12a66c90243db8bd1735ee913be1a4d8056488",
+    "src/vaults/AsyncRequestManager.sol": "4a67272d359ebb5782b850aba0df4b8a8a10c81a2a98faa25cdc9dfec7294867",
+    "src/vaults/AsyncVault.sol": "1f04aaf06c00ea21471f52885650c2243f33cc49e0011fb7e7dbb13e2cbcf745",
+    "src/vaults/BaseVaults.sol": "4885816096cadafc79766ccf756ec1e585beefba6e2515b46e96a05511f1fa56",
+    "src/vaults/libraries/RequestCallbackMessageLib.sol": "6578fb7db31aa26b311708e41045d91885dfa02b7c7d60069a7a68a751584ae0",
+    "test/integration/Integration.t.sol": "a3312224611b352203db94d4f59d01219469e7cefb69d5838b9089ee1d4cd6e1",
+    "test/integration/vaults/Redeem.t.sol": "5d684ff141d7ffca77559e073867cfda8f9659873382e5c26e19ffdf915b5750",
+    "test/integration/vaults/V040ReferenceAsyncRedeemLifecycle.t.sol": "ec9d1e2bb1d1b352f9ac94d83ec2f17ce0a043fc73100d5638b14ca431a79411",
+    "test/integration/vaults/VaultBaseTest.sol": "c882dcd6f038d2d2f5286b759e1ab8bd184f709f2f9b91279e2da91fdba0b029"
+  },
+  "validation": {
+    "foundry_log_sha256": "460a54e64111be3b1a3c17f544ad2aeb04b3dfa390cf981327da744c2ad295a6",
+    "normalized_mapping_coverage": "PASS",
+    "observation_invariants": "PASS"
+  }
+}

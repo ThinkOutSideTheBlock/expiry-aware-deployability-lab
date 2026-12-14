@@ -1,0 +1,25 @@
+Compiling 1 files with Solc 0.8.28
+Solc 0.8.28 finished in 12.70s
+Compiler run successful!
+
+Ran 1 test for test/integration/vaults/V040ReferenceAsyncRedeemLifecycle.t.sol:V040ReferenceAsyncRedeemLifecycle
+[PASS] testReferenceAsyncRedeemLifecycle() (gas: 9385287)
+Logs:
+  REFOBS|deposit_claimed_shares| 100000000
+  REFOBS|deposit_pending_assets| 0
+  REFOBS|redeem_request_pending_shares| 100000000
+  REFOBS|redeem_request_escrow_shares| 100000000
+  REFOBS|redeem_request_max_withdraw| 0
+  REFOBS|redeem_fulfilled_pending_shares| 0
+  REFOBS|redeem_fulfilled_max_withdraw| 100000000
+  REFOBS|redeem_fulfilled_max_redeem| 100000000
+  REFOBS|redeem_fulfilled_escrow_shares| 0
+  REFOBS|redeem_fulfilled_reserved_assets| 100000000
+  REFOBS|claim_user_asset_balance| 100000000
+  REFOBS|claim_remaining_max_withdraw| 0
+  REFOBS|claim_remaining_max_redeem| 0
+  REFOBS|claim_user_share_balance| 0
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 46.16ms (4.44ms CPU time)
+
+Ran 1 test suite in 62.69ms (46.16ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

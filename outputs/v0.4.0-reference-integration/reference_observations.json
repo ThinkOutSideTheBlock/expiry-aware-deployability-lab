@@ -1,0 +1,164 @@
+{
+  "fixture_amount_base_units": 100000000,
+  "normalized_reference_facts": [
+    {
+      "observation_key": "deposit_claimed_shares",
+      "phase": "deposit_claimed",
+      "project_fact": "reference.deposit_claimed",
+      "project_system": "token_enforcement",
+      "raw_value": 100000000,
+      "reference_surface": "AsyncVault.deposit / AsyncRequestManager._processDeposit",
+      "sequence": 1,
+      "unit": "share_base_units"
+    },
+    {
+      "observation_key": "deposit_pending_assets",
+      "phase": "deposit_claimed",
+      "project_fact": "reference.deposit_claimed",
+      "project_system": "servicing",
+      "raw_value": 0,
+      "reference_surface": "AsyncRequestManager.investments.pendingDepositRequest",
+      "sequence": 2,
+      "unit": "asset_base_units"
+    },
+    {
+      "observation_key": "redeem_request_pending_shares",
+      "phase": "redeem_requested",
+      "project_fact": "reference.redeem_requested",
+      "project_system": "token_enforcement",
+      "raw_value": 100000000,
+      "reference_surface": "AsyncRequestManager.requestRedeem",
+      "sequence": 3,
+      "unit": "share_base_units"
+    },
+    {
+      "observation_key": "redeem_request_escrow_shares",
+      "phase": "redeem_requested",
+      "project_fact": "reference.redeem_requested",
+      "project_system": "token_enforcement",
+      "raw_value": 100000000,
+      "reference_surface": "Spoke.transferSharesFrom",
+      "sequence": 4,
+      "unit": "share_base_units"
+    },
+    {
+      "observation_key": "redeem_request_max_withdraw",
+      "phase": "redeem_requested",
+      "project_fact": "reference.redeem_requested",
+      "project_system": "payment",
+      "raw_value": 0,
+      "reference_surface": "AsyncRequestManager.maxWithdraw",
+      "sequence": 5,
+      "unit": "asset_base_units"
+    },
+    {
+      "observation_key": "redeem_fulfilled_pending_shares",
+      "phase": "redeem_fulfilled",
+      "project_fact": "reference.redeem_fulfilled",
+      "project_system": "token_enforcement",
+      "raw_value": 0,
+      "reference_surface": "AsyncRequestManager.fulfillRedeemRequest",
+      "sequence": 6,
+      "unit": "share_base_units"
+    },
+    {
+      "observation_key": "redeem_fulfilled_max_withdraw",
+      "phase": "redeem_fulfilled",
+      "project_fact": "reference.redeem_fulfilled",
+      "project_system": "payment",
+      "raw_value": 100000000,
+      "reference_surface": "AsyncRequestManager.fulfillRedeemRequest / maxWithdraw",
+      "sequence": 7,
+      "unit": "asset_base_units"
+    },
+    {
+      "observation_key": "redeem_fulfilled_max_redeem",
+      "phase": "redeem_fulfilled",
+      "project_fact": "reference.redeem_fulfilled",
+      "project_system": "token_enforcement",
+      "raw_value": 100000000,
+      "reference_surface": "AsyncRequestManager.maxRedeem",
+      "sequence": 8,
+      "unit": "share_base_units"
+    },
+    {
+      "observation_key": "redeem_fulfilled_escrow_shares",
+      "phase": "redeem_fulfilled",
+      "project_fact": "reference.redeem_fulfilled",
+      "project_system": "token_enforcement",
+      "raw_value": 0,
+      "reference_surface": "Spoke.revoke / pool escrow share balance",
+      "sequence": 9,
+      "unit": "share_base_units"
+    },
+    {
+      "observation_key": "redeem_fulfilled_reserved_assets",
+      "phase": "redeem_fulfilled",
+      "project_fact": "reference.redeem_fulfilled",
+      "project_system": "payment",
+      "raw_value": 100000000,
+      "reference_surface": "Spoke.reserve / spoke escrow asset balance",
+      "sequence": 10,
+      "unit": "asset_base_units"
+    },
+    {
+      "observation_key": "claim_user_asset_balance",
+      "phase": "redeem_claimed",
+      "project_fact": "reference.redeem_claimed",
+      "project_system": "payment",
+      "raw_value": 100000000,
+      "reference_surface": "AsyncRequestManager._processRedeem / Spoke.withdrawReserved",
+      "sequence": 11,
+      "unit": "asset_base_units"
+    },
+    {
+      "observation_key": "claim_remaining_max_withdraw",
+      "phase": "redeem_claimed",
+      "project_fact": "reference.redeem_claimed",
+      "project_system": "payment",
+      "raw_value": 0,
+      "reference_surface": "AsyncRequestManager.maxWithdraw",
+      "sequence": 12,
+      "unit": "asset_base_units"
+    },
+    {
+      "observation_key": "claim_remaining_max_redeem",
+      "phase": "redeem_claimed",
+      "project_fact": "reference.redeem_claimed",
+      "project_system": "token_enforcement",
+      "raw_value": 0,
+      "reference_surface": "AsyncRequestManager.maxRedeem",
+      "sequence": 13,
+      "unit": "share_base_units"
+    },
+    {
+      "observation_key": "claim_user_share_balance",
+      "phase": "redeem_claimed",
+      "project_fact": "reference.redeem_claimed",
+      "project_system": "token_enforcement",
+      "raw_value": 0,
+      "reference_surface": "ShareToken.balanceOf(investor)",
+      "sequence": 14,
+      "unit": "share_base_units"
+    }
+  ],
+  "observations": {
+    "claim_remaining_max_redeem": 0,
+    "claim_remaining_max_withdraw": 0,
+    "claim_user_asset_balance": 100000000,
+    "claim_user_share_balance": 0,
+    "deposit_claimed_shares": 100000000,
+    "deposit_pending_assets": 0,
+    "redeem_fulfilled_escrow_shares": 0,
+    "redeem_fulfilled_max_redeem": 100000000,
+    "redeem_fulfilled_max_withdraw": 100000000,
+    "redeem_fulfilled_pending_shares": 0,
+    "redeem_fulfilled_reserved_assets": 100000000,
+    "redeem_request_escrow_shares": 100000000,
+    "redeem_request_max_withdraw": 0,
+    "redeem_request_pending_shares": 100000000
+  },
+  "protocol_commit": "051718ed55e3db59ed713596441e1dc837b8d461",
+  "protocol_tag": "v3.3.0",
+  "validation": "PASS"
+}
