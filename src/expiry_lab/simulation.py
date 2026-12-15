@@ -15,6 +15,42 @@ from .config import LayerConfig, ModelConfig, ScenarioConfig
 from .population import Population
 
 
+def _validated_probability_override(
+    values: np.ndarray,
+    n_claims: int,
+    field_name: str,
+) -> np.ndarray:
+    """Validate a per-claim probability vector supplied by an external model."""
+    try:
+        result = np.asarray(values, dtype=np.float64)
+    except (TypeError, ValueError) as exc:
+        raise TypeError(f"{field_name} must be a numeric array") from exc
+
+    if result.shape != (n_claims,):
+        raise ValueError(f"{field_name} must have shape ({n_claims},)")
+    if not np.all(np.isfinite(result)) or np.any((result < 0.0) | (result > 1.0)):
+        raise ValueError(f"{field_name} values must be finite and in [0, 1]")
+    return result
+
+
+def _validated_nonnegative_claim_vector(
+    values: np.ndarray,
+    n_claims: int,
+    field_name: str,
+) -> np.ndarray:
+    """Validate a finite, non-negative per-claim vector."""
+    try:
+        result = np.asarray(values, dtype=np.float64)
+    except (TypeError, ValueError) as exc:
+        raise TypeError(f"{field_name} must be a numeric array") from exc
+
+    if result.shape != (n_claims,):
+        raise ValueError(f"{field_name} must have shape ({n_claims},)")
+    if not np.all(np.isfinite(result)) or np.any(result < 0.0):
+        raise ValueError(f"{field_name} values must be finite and non-negative")
+    return result
+
+
 def _logistic(x: np.ndarray) -> np.ndarray:
     """Numerically stable logistic transform."""
     x = np.clip(x, -40.0, 40.0)
@@ -41,6 +77,10 @@ def simulate(
     layer: LayerConfig,
     scenario: ScenarioConfig,
     config: ModelConfig,
+    *,
+    renewal_request_probability_override: np.ndarray | None = None,
+    dispute_request_probability_override: np.ndarray | None = None,
+    expected_adjudication_wait_disutility_per_claim_units: np.ndarray | None = None,
 ) -> dict[str, Any]:
     """Evaluate one policy/layer pair on a fixed synthetic population.
 
@@ -59,6 +99,50 @@ def simulate(
 
     n = population.n
     econ = config.economic
+
+    has_renewal_override = renewal_request_probability_override is not None
+    has_dispute_override = dispute_request_probability_override is not None
+    if has_renewal_override != has_dispute_override:
+        raise ValueError(
+            "Renewal and dispute probability overrides must be supplied together"
+        )
+    v050_probability_mode = has_renewal_override
+
+    if (
+        expected_adjudication_wait_disutility_per_claim_units is not None
+        and not v050_probability_mode
+    ):
+        raise ValueError(
+            "Expected adjudication wait disutility requires v0.5 probability overrides"
+        )
+
+    renewal_probability_override = (
+        _validated_probability_override(
+            renewal_request_probability_override,
+            n,
+            "renewal_request_probability_override",
+        )
+        if has_renewal_override
+        else None
+    )
+    dispute_probability_override = (
+        _validated_probability_override(
+            dispute_request_probability_override,
+            n,
+            "dispute_request_probability_override",
+        )
+        if has_dispute_override
+        else None
+    )
+    expected_wait_disutility = (
+        _validated_nonnegative_claim_vector(
+            expected_adjudication_wait_disutility_per_claim_units,
+            n,
+            "expected_adjudication_wait_disutility_per_claim_units",
+        )
+        if expected_adjudication_wait_disutility_per_claim_units is not None
+        else None
+    )
     payment_state = population.payment_state
     on_time = payment_state == 0
     late = payment_state == 1
@@ -98,10 +182,13 @@ def simulate(
         (renewal_expected_benefit - econ.renewal_fee_units)
         / max(econ.renewal_decision_temperature, 1e-9)
     )
+    if renewal_probability_override is not None:
+        renewal_request_probability = renewal_probability_override
 
     renewal_enabled = policy in {"renewable", "contestable_recovery"}
     renewal_request_day = expiry_day - config.renewal_lead_days
     unpaid_at_renewal_request = payment_day > renewal_request_day
+    renewal_decision_eligible = unpaid_at_renewal_request & renewal_enabled
     renewal_requests = (
         unpaid_at_renewal_request
         & renewal_enabled
@@ -126,6 +213,9 @@ def simulate(
     filing_day = contest_start_day + population.dispute_filing_delay_days
     filed_in_window = (
         population.dispute_filing_delay_days <= config.contestation_window_days
+    )
+    contestation_decision_eligible = (
+        unpaid_at_relevant_expiry & contestation_enabled & filed_in_window
     )
 
     expected_retention_success = _expected_retention_success(
@@ -152,6 +242,9 @@ def simulate(
     dispute_request_probability = _logistic(
         dispute_net_benefit / max(econ.dispute_decision_temperature, 1e-9)
     )
+    if dispute_probability_override is not None:
+        dispute_request_probability = dispute_probability_override
+
     disputes_filed = (
         unpaid_at_relevant_expiry
         & contestation_enabled
@@ -319,7 +412,7 @@ def simulate(
     denominator_attempts = max(int(direct_attempts.sum()), 1)
     denominator_portfolio_value = max(float(population.face_value_units.sum()), 1e-12)
 
-    return {
+    result = {
         "scenario": scenario.name,
         "policy": policy,
         "layer": layer.name,
@@ -412,3 +505,78 @@ def simulate(
             archive_storage_cost + evidence_retrieval_cost
         ),
     }
+
+    if v050_probability_mode:
+        n_renewal_decision_eligible = int(renewal_decision_eligible.sum())
+        n_contestation_decision_eligible = int(contestation_decision_eligible.sum())
+
+        result.update(
+            {
+                "v050_renewal_decision_eligible_claims": (
+                    n_renewal_decision_eligible
+                ),
+                "v050_renewal_decision_probability_sum_eligible": float(
+                    renewal_request_probability[renewal_decision_eligible].sum()
+                ),
+                "v050_renewal_decision_probability_mean_eligible": (
+                    float(
+                        renewal_request_probability[
+                            renewal_decision_eligible
+                        ].mean()
+                    )
+                    if n_renewal_decision_eligible
+                    else None
+                ),
+                "v050_renewal_request_rate_eligible": (
+                    n_renewal_requests / n_renewal_decision_eligible
+                    if n_renewal_decision_eligible
+                    else None
+                ),
+                "v050_contestation_decision_eligible_claims": (
+                    n_contestation_decision_eligible
+                ),
+                "v050_contestation_decision_probability_sum_eligible": float(
+                    dispute_request_probability[
+                        contestation_decision_eligible
+                    ].sum()
+                ),
+                "v050_contestation_decision_probability_mean_eligible": (
+                    float(
+                        dispute_request_probability[
+                            contestation_decision_eligible
+                        ].mean()
+                    )
+                    if n_contestation_decision_eligible
+                    else None
+                ),
+                "v050_contestation_filing_rate_eligible": (
+                    n_disputes / n_contestation_decision_eligible
+                    if n_contestation_decision_eligible
+                    else None
+                ),
+            }
+        )
+
+        if expected_wait_disutility is not None:
+            wait_total = float(
+                expected_wait_disutility[contestation_decision_eligible].sum()
+            )
+            result.update(
+                {
+                    "v050_expected_adjudication_wait_disutility_total_units": (
+                        wait_total
+                    ),
+                    "v050_expected_adjudication_wait_disutility_mean_per_eligible_claim_units": (
+                        wait_total / n_contestation_decision_eligible
+                        if n_contestation_decision_eligible
+                        else None
+                    ),
+                }
+            )
+
+    if v050_probability_mode:
+        result["v050_n_recovery_paths_opened"] = int(
+            recovery_path_available.sum()
+        )
+
+    return result
