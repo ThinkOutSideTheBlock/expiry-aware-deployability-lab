@@ -364,3 +364,80 @@ def test_changing_exposure_does_not_change_resource_or_fee_ledgers(
 
         assert original["combined_value_exposure_units"] == pytest.approx(50.0)
         assert zero_exposure["combined_value_exposure_units"] == pytest.approx(0.0)
+
+
+@pytest.mark.parametrize("theta", [0.0, 0.25, 0.5, 0.75, 1.0])
+def test_recovery_sponsorship_shares_preserve_fixed_payer_components(theta):
+    from expiry_lab.accounting import recovery_sponsorship_payer_shares
+
+    resource, fees = recovery_sponsorship_payer_shares(theta)
+
+    assert resource["protocol"] == (1.0, 0.0)
+    assert resource["storage"] == (1.0, 0.0)
+    assert fees["renewal"] == (1.0, 0.0)
+    assert resource["retrieval"] == pytest.approx((theta, 1.0 - theta))
+    assert resource["adjudication"] == pytest.approx((theta, 1.0 - theta))
+    assert fees["dispute"] == pytest.approx((theta, 1.0 - theta))
+
+
+@pytest.mark.parametrize("theta", [0.0, 0.25, 0.5, 0.75, 1.0])
+def test_sponsorship_ledger_balances_and_preserves_system_totals(
+    sample_inputs: EconomicAccountingInputs,
+    theta: float,
+):
+    from expiry_lab.accounting import build_sponsorship_cost_incidence_ledger
+
+    ledger = build_sponsorship_cost_incidence_ledger(sample_inputs, theta)
+
+    expected_resources = 100.0 + 40.0 + 12.0 + 18.0
+    expected_fees = 30.0 + 15.0
+    expected_delay = 50.0
+
+    assert ledger["operating_resource_consumption_units"] == pytest.approx(expected_resources)
+    assert ledger["total_fee_transfers_units"] == pytest.approx(expected_fees)
+    assert ledger["external_fee_recipient_received_units"] == pytest.approx(expected_fees)
+    assert ledger["resource_allocation_balance_error_units"] == pytest.approx(0.0)
+    assert ledger["fee_transfer_balance_error_units"] == pytest.approx(0.0)
+    assert (
+        ledger["issuer_total_allocated_burden_units"]
+        + ledger["holder_total_allocated_burden_including_delay_units"]
+    ) == pytest.approx(expected_resources + expected_fees + expected_delay)
+
+
+def test_theta_endpoints_match_m1_and_m2_accounting(
+    sample_inputs: EconomicAccountingInputs,
+):
+    from expiry_lab.accounting import build_sponsorship_cost_incidence_ledger
+
+    m1 = build_cost_incidence_ledger(sample_inputs, AllocationContract.M1)
+    m2 = build_cost_incidence_ledger(sample_inputs, AllocationContract.M2)
+    theta_zero = build_sponsorship_cost_incidence_ledger(sample_inputs, 0.0)
+    theta_one = build_sponsorship_cost_incidence_ledger(sample_inputs, 1.0)
+
+    fields = (
+        "issuer_operating_resource_cost_burden_units",
+        "holder_operating_resource_cost_burden_units",
+        "issuer_total_fee_paid_units",
+        "holder_total_fee_paid_units",
+        "issuer_total_allocated_burden_units",
+        "holder_total_allocated_burden_including_delay_units",
+        "realised_payment_delay_burden_units",
+    )
+    for field in fields:
+        assert theta_zero[field] == pytest.approx(m1[field])
+        assert theta_one[field] == pytest.approx(m2[field])
+
+
+@pytest.mark.parametrize("theta", [-0.01, 1.01, float("nan"), float("inf")])
+def test_invalid_sponsorship_share_is_rejected(theta):
+    from expiry_lab.accounting import recovery_sponsorship_payer_shares
+
+    with pytest.raises(ValueError, match="finite and in"):
+        recovery_sponsorship_payer_shares(theta)
+
+
+def test_boolean_sponsorship_share_is_rejected():
+    from expiry_lab.accounting import recovery_sponsorship_payer_shares
+
+    with pytest.raises(TypeError, match="must be numeric"):
+        recovery_sponsorship_payer_shares(True)

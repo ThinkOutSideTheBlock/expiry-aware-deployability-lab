@@ -1,0 +1,492 @@
+{
+  "accounting": {
+    "allocation_contracts": {
+      "M1": {
+        "fee_payer_shares": {
+          "dispute": [
+            0.0,
+            1.0
+          ],
+          "renewal": [
+            1.0,
+            0.0
+          ]
+        },
+        "resource_payer_shares": {
+          "adjudication": [
+            0.0,
+            1.0
+          ],
+          "protocol": [
+            1.0,
+            0.0
+          ],
+          "retrieval": [
+            0.0,
+            1.0
+          ],
+          "storage": [
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "M2": {
+        "fee_payer_shares": {
+          "dispute": [
+            1.0,
+            0.0
+          ],
+          "renewal": [
+            1.0,
+            0.0
+          ]
+        },
+        "resource_payer_shares": {
+          "adjudication": [
+            1.0,
+            0.0
+          ],
+          "protocol": [
+            1.0,
+            0.0
+          ],
+          "retrieval": [
+            1.0,
+            0.0
+          ],
+          "storage": [
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "M3": {
+        "fee_payer_shares": {
+          "dispute": [
+            0.5,
+            0.5
+          ],
+          "renewal": [
+            0.5,
+            0.5
+          ]
+        },
+        "resource_payer_shares": {
+          "adjudication": [
+            0.5,
+            0.5
+          ],
+          "protocol": [
+            0.5,
+            0.5
+          ],
+          "retrieval": [
+            0.5,
+            0.5
+          ],
+          "storage": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    },
+    "payment_delay_and_value_exposure_are_separate": true,
+    "resource_consumption_and_fee_transfers_are_separate": true,
+    "units": "illustrative relative synthetic units"
+  },
+  "adjudication_delay": {
+    "archive_stress": {
+      "distribution": "lognormal",
+      "expected_mean_days": 15.331455758458638,
+      "lognormal_sigma": 0.7,
+      "mean_formula": "median_days * exp(lognormal_sigma^2 / 2)",
+      "median_days": 12.0,
+      "parameterization": "median and log-space sigma"
+    },
+    "baseline": {
+      "distribution": "lognormal",
+      "expected_mean_days": 8.143012105151106,
+      "lognormal_sigma": 0.55,
+      "mean_formula": "median_days * exp(lognormal_sigma^2 / 2)",
+      "median_days": 7.0,
+      "parameterization": "median and log-space sigma"
+    },
+    "late_settlement": {
+      "distribution": "lognormal",
+      "expected_mean_days": 8.143012105151106,
+      "lognormal_sigma": 0.55,
+      "mean_formula": "median_days * exp(lognormal_sigma^2 / 2)",
+      "median_days": 7.0,
+      "parameterization": "median and log-space sigma"
+    }
+  },
+  "created_at_utc": "2026-12-14T23:24:40.932885+00:00",
+  "design": {
+    "claims_per_replication": 5000,
+    "common_random_numbers": {
+      "population_generation": "One population per scenario/seed pair.",
+      "reuse": "The same population is reused across every policy, layer, and allocation treatment."
+    },
+    "expected_replication_rows": 5760,
+    "expected_summary_rows": 192,
+    "full_specification_target": {
+      "paired_contrast_rows": 768,
+      "recovery_sponsorship_sensitivity_replication_rows": 1800,
+      "recovery_sponsorship_sensitivity_summary_rows": 60,
+      "replication_rows": 5760,
+      "summary_rows": 192
+    },
+    "layers": [
+      "system",
+      "contract",
+      "wallet",
+      "service"
+    ],
+    "policies": [
+      "permanent",
+      "hard_expiry",
+      "renewable",
+      "contestable_recovery"
+    ],
+    "rows_per_scenario_seed": 64,
+    "scenario_names": [
+      "baseline",
+      "late_settlement",
+      "archive_stress"
+    ],
+    "seeds": [
+      20261201,
+      20261202,
+      20261203,
+      20261204,
+      20261205,
+      20261206,
+      20261207,
+      20261208,
+      20261209,
+      20261210,
+      20261211,
+      20261212,
+      20261213,
+      20261214,
+      20261215,
+      20261216,
+      20261217,
+      20261218,
+      20261219,
+      20261220,
+      20261221,
+      20261222,
+      20261223,
+      20261224,
+      20261225,
+      20261226,
+      20261227,
+      20261228,
+      20261229,
+      20261230
+    ],
+    "treatments": [
+      "legacy_v04_reference",
+      "M1",
+      "M2",
+      "M3"
+    ]
+  },
+  "experiment_id": "v0.5.0-economic-incentive-evaluation",
+  "incentive_config": {
+    "adjudication_wait_disutility_per_value_unit_day": 0.0015
+  },
+  "incentive_model": {
+    "contestation_eligibility": "unpaid_at_relevant_expiry AND contestation_enabled AND filing_delay_within_window",
+    "holder_contestation_probability": "logistic(net_expected_benefit / dispute_decision_temperature)",
+    "issuer_renewal_probability": "logistic(net_expected_benefit / renewal_decision_temperature)",
+    "name": "logistic_decision_proxy",
+    "renewal_eligibility": "unpaid_at_renewal_request AND renewal_enabled",
+    "wait_disutility_is_ex_post_resource_cost": false,
+    "zero_denominator_rate": null
+  },
+  "layer_configs": {
+    "contract": {
+      "bypass_probability": 0.008,
+      "description": "Smart-contract validation; lower integration cost, contract-scope boundary.",
+      "name": "contract",
+      "setup_cost_per_claim": 0.075,
+      "validation_cost_per_operation": 0.008
+    },
+    "service": {
+      "bypass_probability": 0.14,
+      "description": "Application/API validation; cheapest assumed integration, weakest boundary.",
+      "name": "service",
+      "setup_cost_per_claim": 0.02,
+      "validation_cost_per_operation": 0.003
+    },
+    "system": {
+      "bypass_probability": 0.001,
+      "description": "Native ledger/system validation; highest assumed integration overhead.",
+      "name": "system",
+      "setup_cost_per_claim": 0.12,
+      "validation_cost_per_operation": 0.01
+    },
+    "wallet": {
+      "bypass_probability": 0.055,
+      "description": "Wallet-side validation; other wallets or direct calls may bypass it.",
+      "name": "wallet",
+      "setup_cost_per_claim": 0.035,
+      "validation_cost_per_operation": 0.004
+    }
+  },
+  "manifest_schema_version": "1.0",
+  "model_config": {
+    "contestation_window_days": 30,
+    "default_expected_recovery_weight": 0.35,
+    "direct_operation_attempt_probability": 0.25,
+    "dispute_filing_delay_max_days": 45,
+    "dispute_filing_delay_min_days": 1,
+    "economic": {
+      "adjudication_cost_per_day_units": 0.015,
+      "adjudication_fixed_cost_units": 0.3,
+      "archive_storage_cost_per_claim_day": 8e-05,
+      "blocked_value_exposure_fraction": 0.35,
+      "claim_value_lognormal_sigma": 0.8,
+      "delay_cost_per_value_unit_day": 0.0015,
+      "dispute_decision_temperature": 0.5,
+      "dispute_fee_units": 0.45,
+      "evidence_retrieval_cost_units": 0.06,
+      "holder_value_capture_share": 0.2,
+      "issuer_protocol_cost_share": 0.6,
+      "issuer_value_capture_share": 0.18,
+      "median_claim_value_units": 10.0,
+      "renewal_decision_temperature": 0.25,
+      "renewal_fee_units": 0.4
+    },
+    "maturity_max_days": 90,
+    "maturity_min_days": 30,
+    "n_claims": 5000,
+    "operational_validity_after_maturity_days": 30,
+    "recovery_sla_days": 7,
+    "renewal_extension_days": 60,
+    "renewal_lead_days": 14,
+    "renewal_success_probability": 0.9,
+    "retention_days_by_policy": {
+      "contestable_recovery": 365,
+      "hard_expiry": 45,
+      "permanent": 730,
+      "renewable": 120
+    }
+  },
+  "outputs": {
+    "hash_algorithm": "sha256",
+    "manifest_file_excluded_from_hashes": true,
+    "sha256": {
+      "figures/main_p3_payer_burdens_by_treatment.png": "1bd91644a769a7b3e864aaa645d9a0fde0f9f5be718db5b1775b4615849f5d6d",
+      "figures/sensitivity_p3_contestation_filing_rate_by_theta.png": "953935eab16f0a8192acb912d73f7d89d1c4551ff2d99c1d0d4570b074c8840d",
+      "figures/sensitivity_p3_payer_burdens_by_theta.png": "a6ea147e54be1e3063e0afb105e7b03b453ee8fba6020ecbe82a1442ec0eab7b",
+      "figures/sensitivity_p3_recovery_path_rate_by_theta.png": "97e7c23186685a3b1d5d59faa59d783c7d3e46f264daf92c9b9d4d20bc491957",
+      "main_paired_contrasts.csv": "405a67c806e7cdeb07fdf5596f18c9430a4f3501815626d5275cd94a72aae4a3",
+      "main_replications.csv": "4fd608f49e28d429077b0a0a57435d4d304e959fa52af48787703de996f90d9e",
+      "main_summary.csv": "a00db9d792f0839f03319f925e19743b6b901433dc2854e4bc30e170376d377b",
+      "paired_contrast_diagnostics.csv": "5d83f5cb1883156709b83d59afff9f86b24827f9ab43be76f57126720f62d811",
+      "pareto_cell_diagnostics.csv": "287ebf801e5037593a9f3bc0a045a98e7dea6b1df8d5804b649517007eac230b",
+      "report.md": "cce7813e9687d3432ac705134ef669f135465820e5649ed71702d9ab809e582d",
+      "results_interpretation.json": "6b383270467825b973ea9f7d037e987e4a5907aa0d5f8a64457754cd24b814c1",
+      "sponsorship_sensitivity_replications.csv": "2ff319cc8cd997f24b5e6df7eb1ebf32e988c5d73f656c0005762baf654a26e7",
+      "sponsorship_sensitivity_summary.csv": "2dd3dbe6801c035a994b620764e1c1bda2d2345ed587b536d0f27f025570df5d",
+      "sponsorship_theta_monotonicity.csv": "c3a03cca2d9f2a46b03bbcaba3401e7d08f023ff1d4a695208256e8ad3b37524",
+      "treatment_metric_ranges.csv": "506333856e9bc5a657c18ea9d1ef045fe12ec042629d41f94b8285028b38137f",
+      "validation_summary.json": "7f453f4626029451f7da680145bfed08b37983481bd41e430f232ecb7690b759"
+    }
+  },
+  "recovery_sponsorship_sensitivity": {
+    "adjudication_resource_issuer_share": "theta",
+    "dispute_fee_issuer_share": "theta",
+    "expected_replication_rows": 1800,
+    "expected_summary_rows": 60,
+    "holder_payment_delay_burden_share": 1.0,
+    "issuer_sponsorship_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "layers": [
+      "system",
+      "contract",
+      "wallet",
+      "service"
+    ],
+    "policy": "contestable_recovery",
+    "protocol_and_storage_payer": "issuer",
+    "renewal_fee_payer": "issuer",
+    "retrieval_resource_issuer_share": "theta",
+    "scenarios": [
+      "baseline",
+      "late_settlement",
+      "archive_stress"
+    ],
+    "seeds": [
+      20261201,
+      20261202,
+      20261203,
+      20261204,
+      20261205,
+      20261206,
+      20261207,
+      20261208,
+      20261209,
+      20261210,
+      20261211,
+      20261212,
+      20261213,
+      20261214,
+      20261215,
+      20261216,
+      20261217,
+      20261218,
+      20261219,
+      20261220,
+      20261221,
+      20261222,
+      20261223,
+      20261224,
+      20261225,
+      20261226,
+      20261227,
+      20261228,
+      20261229,
+      20261230
+    ]
+  },
+  "reproducibility": {
+    "git": {
+      "available": true,
+      "base_commit_resolves": true,
+      "branch": "feature/v0.5.0-economic-incentive-evaluation",
+      "code_commit": "ac8f9c7c0ea7688949fb4ee58be6d8f3f1b45c02",
+      "dirty_paths": [
+        "docs/V0.5.0_ACCEPTANCE_CHECKLIST.md",
+        "docs/V0.5.0_ECONOMIC_ACCOUNTING_SPEC.md",
+        "src/expiry_lab/accounting.py",
+        "src/expiry_lab/simulation.py",
+        "tests/test_v050_accounting.py",
+        "outputs/v0.5.0-economic-incentive-evaluation-smoke/figures/main_p3_payer_burdens_by_treatment.png",
+        "outputs/v0.5.0-economic-incentive-evaluation-smoke/figures/sensitivity_p3_contestation_filing_rate_by_theta.png",
+        "outputs/v0.5.0-economic-incentive-evaluation-smoke/figures/sensitivity_p3_payer_burdens_by_theta.png",
+        "outputs/v0.5.0-economic-incentive-evaluation-smoke/figures/sensitivity_p3_recovery_path_rate_by_theta.png",
+        "outputs/v0.5.0-economic-incentive-evaluation-smoke/main_paired_contrasts.csv",
+        "outputs/v0.5.0-economic-incentive-evaluation-smoke/main_replications.csv",
+        "outputs/v0.5.0-economic-incentive-evaluation-smoke/main_summary.csv",
+        "outputs/v0.5.0-economic-incentive-evaluation-smoke/report.md",
+        "outputs/v0.5.0-economic-incentive-evaluation-smoke/run_manifest.json",
+        "outputs/v0.5.0-economic-incentive-evaluation-smoke/sponsorship_sensitivity_replications.csv",
+        "outputs/v0.5.0-economic-incentive-evaluation-smoke/sponsorship_sensitivity_summary.csv",
+        "outputs/v0.5.0-economic-incentive-evaluation-smoke/validation_summary.json",
+        "outputs/v0.5.0-economic-incentive-evaluation/figures/main_p3_payer_burdens_by_treatment.png",
+        "outputs/v0.5.0-economic-incentive-evaluation/figures/sensitivity_p3_contestation_filing_rate_by_theta.png",
+        "outputs/v0.5.0-economic-incentive-evaluation/figures/sensitivity_p3_payer_burdens_by_theta.png",
+        "outputs/v0.5.0-economic-incentive-evaluation/figures/sensitivity_p3_recovery_path_rate_by_theta.png",
+        "outputs/v0.5.0-economic-incentive-evaluation/main_paired_contrasts.csv",
+        "outputs/v0.5.0-economic-incentive-evaluation/main_replications.csv",
+        "outputs/v0.5.0-economic-incentive-evaluation/main_summary.csv",
+        "outputs/v0.5.0-economic-incentive-evaluation/paired_contrast_diagnostics.csv",
+        "outputs/v0.5.0-economic-incentive-evaluation/pareto_cell_diagnostics.csv",
+        "outputs/v0.5.0-economic-incentive-evaluation/report.md",
+        "outputs/v0.5.0-economic-incentive-evaluation/results_interpretation.json",
+        "outputs/v0.5.0-economic-incentive-evaluation/run_manifest.json",
+        "outputs/v0.5.0-economic-incentive-evaluation/sponsorship_sensitivity_replications.csv",
+        "outputs/v0.5.0-economic-incentive-evaluation/sponsorship_sensitivity_summary.csv",
+        "outputs/v0.5.0-economic-incentive-evaluation/sponsorship_theta_monotonicity.csv",
+        "outputs/v0.5.0-economic-incentive-evaluation/treatment_metric_ranges.csv",
+        "outputs/v0.5.0-economic-incentive-evaluation/validation_summary.json",
+        "src/expiry_lab/analysis_v050.py",
+        "src/expiry_lab/experiment_v050.py",
+        "src/expiry_lab/incentives.py",
+        "src/expiry_lab/manifest_v050.py",
+        "src/expiry_lab/pipeline_v050.py",
+        "src/expiry_lab/results_v050.py",
+        "src/expiry_lab/sensitivity_v050.py",
+        "src/expiry_lab/v050.py",
+        "tests/test_v050_analysis.py",
+        "tests/test_v050_experiment.py",
+        "tests/test_v050_incentives.py",
+        "tests/test_v050_manifest.py",
+        "tests/test_v050_pipeline.py",
+        "tests/test_v050_results.py",
+        "tests/test_v050_sensitivity.py",
+        "tests/test_v050_simulation.py"
+      ],
+      "specification_base_commit": "73b95e83656fc979c3f4854ced00c9421a8a71a5",
+      "working_tree_dirty": true
+    },
+    "machine": "x86_64",
+    "package_versions": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "pytest": "9.2.0",
+      "ruff": "0.17.6"
+    },
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python_executable": "/home/proof/expiry-aware-deployability-lab/.venv/bin/python",
+    "python_version": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:09:02) [GCC 11.2.0]",
+    "source_files_sha256": {
+      "src/expiry_lab/accounting.py": "36084aacd62e155aec8720f19109a9915edb5c9c5d62792d319e3b80172f75bb",
+      "src/expiry_lab/analysis_v050.py": "a79b78d2e48c10d1a97a1891e57f9bfbda03879e00449f8a2e39ee4f3373911c",
+      "src/expiry_lab/config.py": "31b92940918d64546c42fa1dcf5dd96f0c65785a6aebd647c3acf0d0f8f77b47",
+      "src/expiry_lab/experiment_v050.py": "faf24b00eebacd6770bd2155660ac93377550bb89509e899ad6ee4fdde7f61ac",
+      "src/expiry_lab/incentives.py": "b894e5b48aa20e5687fc623173438de4da88dff549874b32c2d0e8b1b282f0b5",
+      "src/expiry_lab/manifest_v050.py": "9e20bcca04945748af3b4b6f959f5d6275a05aebb92a186ac180e0daec36b6dc",
+      "src/expiry_lab/pipeline_v050.py": "a7093782cc275776d9a3f843ea96e08d3a6e8928bfdb9aab3575e4f83d6146c0",
+      "src/expiry_lab/population.py": "9764bb3b50d1d7265a43e1503bd765405ede6a6a5d0c798164dd93e859845ab0",
+      "src/expiry_lab/results_v050.py": "eafe6ebb0aaf74006d3ccf49601c23b33bcba4c85017bc6d9b08ea5c48bb81de",
+      "src/expiry_lab/sensitivity_v050.py": "ecdf3435692c83208ffee63e452c4539e2abfc3545b25b7e37698ad7e6b9c822",
+      "src/expiry_lab/simulation.py": "a715915ae83b3927164d485c9c74863c41ecc3bf04b0a21cdee3e645e8550b74",
+      "src/expiry_lab/v050.py": "dc55b6255ecdbd7cac10c34a59f124b54a9c0d75a7524e7333f51a7c089bd7f7"
+    }
+  },
+  "run_profile": "full_main_factorial",
+  "scenario_configs": {
+    "archive_stress": {
+      "arbiter_delay_sigma": 0.7,
+      "archive_uptime": 0.88,
+      "dispute_merit_probability": 0.65,
+      "evidence_retention_days": 15,
+      "late_payment_gamma_scale_days": 18.0,
+      "late_payment_gamma_shape": 2.0,
+      "median_arbiter_delay_days": 12.0,
+      "name": "archive_stress",
+      "p_default": 0.13,
+      "p_late": 0.22,
+      "p_on_time": 0.65
+    },
+    "baseline": {
+      "arbiter_delay_sigma": 0.55,
+      "archive_uptime": 0.99,
+      "dispute_merit_probability": 0.65,
+      "evidence_retention_days": 365,
+      "late_payment_gamma_scale_days": 18.0,
+      "late_payment_gamma_shape": 2.0,
+      "median_arbiter_delay_days": 7.0,
+      "name": "baseline",
+      "p_default": 0.13,
+      "p_late": 0.22,
+      "p_on_time": 0.65
+    },
+    "late_settlement": {
+      "arbiter_delay_sigma": 0.55,
+      "archive_uptime": 0.99,
+      "dispute_merit_probability": 0.65,
+      "evidence_retention_days": 365,
+      "late_payment_gamma_scale_days": 30.0,
+      "late_payment_gamma_shape": 2.3,
+      "median_arbiter_delay_days": 7.0,
+      "name": "late_settlement",
+      "p_default": 0.18,
+      "p_late": 0.4,
+      "p_on_time": 0.42
+    }
+  }
+}

@@ -1,0 +1,17 @@
+contrast,metric,total_cells,estimable_cells,zero_pair_cells,pair_count_values,interval_estimated_cells,interval_above_zero,interval_below_zero,valid_interval_includes_zero,estimable_without_interval,mean_delta_min,mean_delta_max,zero_pair_statistics_all_null,zero_pair_policies
+equal_shared_minus_activity_attributed,v050_contestation_filing_rate_eligible,48,12,36,0;30,12,12,0,0,0,0.154656883649,0.167443259441,True,hard_expiry;permanent;renewable
+equal_shared_minus_activity_attributed,v050_dispute_upheld_rate_filed,48,12,36,0;30,12,0,0,12,0,-0.000808822595603,0.00123032924857,True,hard_expiry;permanent;renewable
+equal_shared_minus_activity_attributed,v050_evidence_retrieval_rate_filed,48,12,36,0;30,12,0,0,12,0,-0.00116196968517,-0.000366864673621,True,hard_expiry;permanent;renewable
+equal_shared_minus_activity_attributed,v050_holder_total_allocated_burden_including_delay_units,48,48,0,30,48,48,0,0,0,62.30225,880.16304638,True,
+equal_shared_minus_activity_attributed,v050_issuer_total_allocated_burden_units,48,48,0,30,48,0,48,0,0,-719.209333333,-60.0763939238,True,
+equal_shared_minus_activity_attributed,v050_operating_resource_cost_per_claim_units,48,48,0,30,48,12,0,36,0,0.0,0.013598651113,True,
+equal_shared_minus_activity_attributed,v050_recovery_path_rate_unpaid_at_original_expiry,48,48,0,30,48,24,0,24,0,0.0,0.128523479224,True,
+equal_shared_minus_activity_attributed,v050_renewal_request_rate_eligible,48,24,24,0;30,24,24,0,0,0,0.0971473647432,0.13926245895,True,hard_expiry;permanent
+issuer_sponsored_minus_activity_attributed,v050_contestation_filing_rate_eligible,48,12,36,0;30,12,12,0,0,0,0.266762258361,0.31193404083,True,hard_expiry;permanent;renewable
+issuer_sponsored_minus_activity_attributed,v050_dispute_upheld_rate_filed,48,12,36,0;30,12,0,0,12,0,0.000565863810194,0.00192981197852,True,hard_expiry;permanent;renewable
+issuer_sponsored_minus_activity_attributed,v050_evidence_retrieval_rate_filed,48,12,36,0;30,12,0,0,12,0,-0.000803617349266,0.00235189826089,True,hard_expiry;permanent;renewable
+issuer_sponsored_minus_activity_attributed,v050_holder_total_allocated_burden_including_delay_units,48,48,0,30,48,0,12,36,0,-608.808237153,0.0,True,
+issuer_sponsored_minus_activity_attributed,v050_issuer_total_allocated_burden_units,48,48,0,30,48,12,0,36,0,0.0,963.528093894,True,
+issuer_sponsored_minus_activity_attributed,v050_operating_resource_cost_per_claim_units,48,48,0,30,48,12,0,36,0,0.0,0.031571712269,True,
+issuer_sponsored_minus_activity_attributed,v050_recovery_path_rate_unpaid_at_original_expiry,48,48,0,30,48,12,0,36,0,0.0,0.0661310262886,True,
+issuer_sponsored_minus_activity_attributed,v050_renewal_request_rate_eligible,48,24,24,0;30,24,0,0,24,0,0.0,0.0,True,hard_expiry;permanent

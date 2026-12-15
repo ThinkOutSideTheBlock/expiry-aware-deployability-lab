@@ -1,0 +1,78 @@
+{
+  "actual_counts": {
+    "main_replications": 5760,
+    "main_summary": 192,
+    "paired_contrasts": 768,
+    "sensitivity_replications": 1800,
+    "sensitivity_summary": 60
+  },
+  "claims_per_replication": 5000,
+  "expected_counts": {
+    "main_replications": 5760,
+    "main_summary": 192,
+    "paired_contrasts": 768,
+    "sensitivity_replications": 1800,
+    "sensitivity_summary": 60
+  },
+  "interpretation": "All confidence-style intervals are Monte Carlo uncertainty summaries, not real-world statistical inference.",
+  "main_max_absolute_balance_errors": {
+    "v050_fee_transfer_balance_error_units": 0.0,
+    "v050_resource_allocation_balance_error_units": 2.2737367544323206e-13
+  },
+  "main_zero_denominator_rate_rows_checked": 11880,
+  "main_zero_opened_path_rows_checked": 1080,
+  "paired_contrast_interval_method": [
+    "normal_approximation_1.96_mcse"
+  ],
+  "scenarios": [
+    "baseline",
+    "late_settlement",
+    "archive_stress"
+  ],
+  "seeds": [
+    20261201,
+    20261202,
+    20261203,
+    20261204,
+    20261205,
+    20261206,
+    20261207,
+    20261208,
+    20261209,
+    20261210,
+    20261211,
+    20261212,
+    20261213,
+    20261214,
+    20261215,
+    20261216,
+    20261217,
+    20261218,
+    20261219,
+    20261220,
+    20261221,
+    20261222,
+    20261223,
+    20261224,
+    20261225,
+    20261226,
+    20261227,
+    20261228,
+    20261229,
+    20261230
+  ],
+  "sensitivity_max_absolute_balance_errors": {
+    "v050_fee_transfer_balance_error_units": 2.2737367544323206e-13,
+    "v050_resource_allocation_balance_error_units": 2.2737367544323206e-13
+  },
+  "sensitivity_zero_denominator_rate_rows_checked": 0,
+  "sensitivity_zero_opened_path_rows_checked": 0,
+  "status": "PASS",
+  "theta_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ]
+}

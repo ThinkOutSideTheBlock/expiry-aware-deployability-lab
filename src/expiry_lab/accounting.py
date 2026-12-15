@@ -148,6 +148,60 @@ def _contract_shares(
     return resource_shares, fee_shares
 
 
+def contract_payer_shares(
+    contract: AllocationContract | str,
+) -> tuple[
+    dict[str, tuple[float, float]],
+    dict[str, tuple[float, float]],
+]:
+    """Return copies of the issuer/holder resource and fee payer shares.
+
+    Tuple order is always (issuer_share, holder_share). The accounting and
+    incentive modules use this function as their single allocation source.
+    """
+    try:
+        selected_contract = AllocationContract(contract)
+    except (TypeError, ValueError) as exc:
+        valid = ", ".join(item.value for item in AllocationContract)
+        raise ValueError(f"Unknown allocation contract {contract!r}; use {valid}") from exc
+
+    resource_shares, fee_shares = _contract_shares(selected_contract)
+    return resource_shares.copy(), fee_shares.copy()
+
+
+def recovery_sponsorship_payer_shares(
+    issuer_sponsorship_share: float,
+) -> tuple[
+    dict[str, tuple[float, float]],
+    dict[str, tuple[float, float]],
+]:
+    """Return issuer/holder shares for the P3 recovery-sponsorship sweep.
+
+    Theta applies only to dispute fees, retrieval resources, and adjudication
+    resources. Protocol, storage, and renewal fees remain issuer-paid.
+    Tuple order is (issuer_share, holder_share).
+    """
+    if isinstance(issuer_sponsorship_share, bool) or not isinstance(issuer_sponsorship_share, Real):
+        raise TypeError("issuer_sponsorship_share must be numeric")
+
+    theta = float(issuer_sponsorship_share)
+    if not isfinite(theta) or not 0.0 <= theta <= 1.0:
+        raise ValueError("issuer_sponsorship_share must be finite and in [0, 1]")
+
+    residual = 1.0 - theta
+    resource_shares = {
+        "protocol": (1.0, 0.0),
+        "storage": (1.0, 0.0),
+        "retrieval": (theta, residual),
+        "adjudication": (theta, residual),
+    }
+    fee_shares = {
+        "renewal": (1.0, 0.0),
+        "dispute": (theta, residual),
+    }
+    return resource_shares, fee_shares
+
+
 def _per_claim(amount: float, n_claims: int) -> float | None:
     """Return None rather than a fabricated zero when the denominator is zero."""
     if n_claims == 0:
@@ -157,7 +211,9 @@ def _per_claim(amount: float, n_claims: int) -> float | None:
 
 def build_cost_incidence_ledger(
     inputs: EconomicAccountingInputs,
-    contract: AllocationContract | str,
+    contract: AllocationContract | str | None,
+    *,
+    issuer_recovery_sponsorship_share: float | None = None,
 ) -> dict[str, str | int | float | None]:
     """Build one balanced cost-incidence ledger for M1, M2, or M3.
 
@@ -168,11 +224,23 @@ def build_cost_incidence_ledger(
     contracts. Value exposure is reported separately and is never allocated
     as a realised cost.
     """
-    try:
-        selected_contract = AllocationContract(contract)
-    except ValueError as exc:
-        valid = ", ".join(item.value for item in AllocationContract)
-        raise ValueError(f"Unknown allocation contract {contract!r}; use {valid}") from exc
+    if issuer_recovery_sponsorship_share is None:
+        if contract is None:
+            raise ValueError("An allocation contract is required when theta is not supplied")
+        try:
+            selected_contract = AllocationContract(contract)
+        except (TypeError, ValueError) as exc:
+            valid = ", ".join(item.value for item in AllocationContract)
+            raise ValueError(f"Unknown allocation contract {contract!r}; use {valid}") from exc
+        resource_shares, fee_shares = _contract_shares(selected_contract)
+        allocation_label = selected_contract.value
+    else:
+        if contract is not None:
+            raise ValueError("Pass contract=None when using issuer_recovery_sponsorship_share")
+        resource_shares, fee_shares = recovery_sponsorship_payer_shares(
+            issuer_recovery_sponsorship_share
+        )
+        allocation_label = f"recovery_sponsorship_theta_{issuer_recovery_sponsorship_share:.2f}"
 
     resource_amounts = {
         "protocol": float(inputs.protocol_resource_cost_units),
@@ -184,10 +252,9 @@ def build_cost_incidence_ledger(
         "renewal": float(inputs.renewal_fee_transfer_units),
         "dispute": float(inputs.dispute_fee_transfer_units),
     }
-    resource_shares, fee_shares = _contract_shares(selected_contract)
 
     ledger: dict[str, str | int | float | None] = {
-        "contract": selected_contract.value,
+        "contract": allocation_label,
         "n_claims": int(inputs.n_claims),
     }
 
@@ -285,6 +352,18 @@ def build_cost_incidence_ledger(
     return ledger
 
 
+def build_sponsorship_cost_incidence_ledger(
+    inputs: EconomicAccountingInputs,
+    issuer_sponsorship_share: float,
+) -> dict[str, str | int | float | None]:
+    """Build the ledger for one issuer recovery-sponsorship share."""
+    return build_cost_incidence_ledger(
+        inputs,
+        contract=None,
+        issuer_recovery_sponsorship_share=issuer_sponsorship_share,
+    )
+
+
 def build_all_cost_incidence_ledgers(
     inputs: EconomicAccountingInputs,
 ) -> tuple[dict[str, str | int | float | None], ...]:
@@ -297,4 +376,7 @@ __all__ = [
     "EconomicAccountingInputs",
     "build_all_cost_incidence_ledgers",
     "build_cost_incidence_ledger",
+    "build_sponsorship_cost_incidence_ledger",
+    "contract_payer_shares",
+    "recovery_sponsorship_payer_shares",
 ]

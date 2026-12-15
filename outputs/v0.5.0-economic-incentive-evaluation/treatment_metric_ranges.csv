@@ -1,0 +1,25 @@
+allocation_treatment,metric,n_cells,cell_mean_min,cell_mean_max,unweighted_average_of_cell_means,aggregation_note
+M1,v050_renewal_request_rate_eligible,24,0.577858275874,0.741582906772,0.63243315284,unweighted average across scenario-policy-layer cell means; descriptive only
+M1,v050_contestation_filing_rate_eligible,12,0.413933554114,0.597202374842,0.5351881178656668,unweighted average across scenario-policy-layer cell means; descriptive only
+M1,v050_evidence_retrieval_rate_filed,12,0.432893316638,0.990429074666,0.8039520181683334,unweighted average across scenario-policy-layer cell means; descriptive only
+M1,v050_dispute_upheld_rate_filed,12,0.281506720418,0.640341815254,0.5194568105426666,unweighted average across scenario-policy-layer cell means; descriptive only
+M1,v050_recovery_path_rate_unpaid_at_original_expiry,48,0.0,1.0,0.5507758808056666,unweighted average across scenario-policy-layer cell means; descriptive only
+M1,v050_operating_resource_cost_per_claim_units,48,0.0249209,0.233713839843,0.09318895001175835,unweighted average across scenario-policy-layer cell means; descriptive only
+M1,v050_issuer_total_allocated_burden_units,48,124.6045,1651.33133333,669.1046527778542,unweighted average across scenario-policy-layer cell means; descriptive only
+M1,v050_holder_total_allocated_burden_including_delay_units,48,158.138613648,2892.9157162,945.4224552196042,unweighted average across scenario-policy-layer cell means; descriptive only
+M2,v050_renewal_request_rate_eligible,24,0.577858275874,0.741582906772,0.63243315284,unweighted average across scenario-policy-layer cell means; descriptive only
+M2,v050_contestation_filing_rate_eligible,12,0.725867594945,0.864292109294,0.8180414458140001,unweighted average across scenario-policy-layer cell means; descriptive only
+M2,v050_evidence_retrieval_rate_filed,12,0.435245214899,0.990236096651,0.8044037858006665,unweighted average across scenario-policy-layer cell means; descriptive only
+M2,v050_dispute_upheld_rate_filed,12,0.282072584228,0.642271627232,0.5205629294623332,unweighted average across scenario-policy-layer cell means; descriptive only
+M2,v050_recovery_path_rate_unpaid_at_original_expiry,48,0.0,1.0,0.56286233208725,unweighted average across scenario-policy-layer cell means; descriptive only
+M2,v050_operating_resource_cost_per_claim_units,48,0.0249209,0.265285552112,0.09813620519865833,unweighted average across scenario-policy-layer cell means; descriptive only
+M2,v050_issuer_total_allocated_burden_units,48,124.6045,2614.85942723,819.7621371047917,unweighted average across scenario-policy-layer cell means; descriptive only
+M2,v050_holder_total_allocated_burden_including_delay_units,48,158.138613648,2892.9157162,851.0984383616666,unweighted average across scenario-policy-layer cell means; descriptive only
+M3,v050_renewal_request_rate_eligible,24,0.717120734824,0.838730271515,0.7576572470543333,unweighted average across scenario-policy-layer cell means; descriptive only
+M3,v050_contestation_filing_rate_eligible,12,0.581376813556,0.751859258491,0.6947111795123333,unweighted average across scenario-policy-layer cell means; descriptive only
+M3,v050_evidence_retrieval_rate_filed,12,0.431731346953,0.990062209993,0.8032828266963334,unweighted average across scenario-policy-layer cell means; descriptive only
+M3,v050_dispute_upheld_rate_filed,12,0.280697897822,0.641572144502,0.519417466341,unweighted average across scenario-policy-layer cell means; descriptive only
+M3,v050_recovery_path_rate_unpaid_at_original_expiry,48,0.0,1.0,0.6078155047665,unweighted average across scenario-policy-layer cell means; descriptive only
+M3,v050_operating_resource_cost_per_claim_units,48,0.0249209,0.247312490956,0.09522704941374167,unweighted average across scenario-policy-layer cell means; descriptive only
+M3,v050_issuer_total_allocated_burden_units,48,62.30225,1275.08706072,417.94498464531245,unweighted average across scenario-policy-layer cell means; descriptive only
+M3,v050_holder_total_allocated_burden_including_delay_units,48,281.081209832,3303.5117162,1288.5973650808126,unweighted average across scenario-policy-layer cell means; descriptive only
