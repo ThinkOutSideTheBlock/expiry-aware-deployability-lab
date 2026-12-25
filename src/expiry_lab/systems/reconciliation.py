@@ -150,15 +150,87 @@ def reconcile_claim(
             ),
         )
         checks.append(ReconciliationCheck("evidence_identity", values, None))
+        checks.append(ReconciliationCheck("evidence_commitment", values, None))
+        checks.append(ReconciliationCheck("evidence_content_integrity", values, None))
     else:
-        values = (
+        identity_values = (
             ("evidence_archive", archive.evidence_id),
             ("adjudication", adjudication_claim.evidence_id),
         )
         checks.append(
             ReconciliationCheck(
-                "evidence_identity", values, archive.evidence_id == adjudication_claim.evidence_id
+                "evidence_identity",
+                identity_values,
+                archive.evidence_id == adjudication_claim.evidence_id,
             )
+        )
+        commitment_values = (
+            (
+                "evidence_archive",
+                f"id={archive.evidence_id};version={archive.evidence_version};"
+                f"sha256={archive.committed_sha256}",
+            ),
+            (
+                "adjudication",
+                f"id={adjudication_claim.evidence_id};"
+                f"version={adjudication_claim.evidence_version};"
+                f"sha256={adjudication_claim.expected_sha256}",
+            ),
+        )
+        checks.append(
+            ReconciliationCheck(
+                "evidence_commitment",
+                commitment_values,
+                archive.evidence_id == adjudication_claim.evidence_id
+                and archive.evidence_version == adjudication_claim.evidence_version
+                and archive.committed_sha256 == adjudication_claim.expected_sha256,
+            )
+        )
+        content_values = (
+            ("archive_committed_sha256", archive.committed_sha256),
+            ("archive_content_sha256", archive.content_sha256),
+            ("adjudication_expected_sha256", adjudication_claim.expected_sha256),
+        )
+        checks.append(
+            ReconciliationCheck(
+                "evidence_content_integrity",
+                content_values,
+                archive.content_sha256 == archive.committed_sha256
+                == adjudication_claim.expected_sha256,
+            )
+        )
+
+    claim_cases = [case for case in adjudication.cases.values() if case.claim_id == claim_id]
+    if not claim_cases:
+        checks.append(ReconciliationCheck("evidence_retrieval", (("cases", "none"),), True))
+    elif any(not case.retrieval_closed for case in claim_cases):
+        checks.append(
+            ReconciliationCheck(
+                "evidence_retrieval",
+                tuple(
+                    (case.contestation_id, case.retrieval_status.value)
+                    for case in claim_cases
+                ),
+                None,
+            )
+        )
+    else:
+        retrieval_values = tuple(
+            (
+                case.contestation_id,
+                f"status={case.retrieval_status.value};"
+                f"verified_sha256={case.verified_sha256 or 'none'}",
+            )
+            for case in claim_cases
+        )
+        retrieval_consistent = all(
+            (case.verified_sha256 == adjudication_claim.expected_sha256)
+            if case.retrieval_status.value == "verified"
+            else case.verified_sha256 is None
+            for case in claim_cases
+        ) if adjudication_claim is not None else False
+        checks.append(
+            ReconciliationCheck("evidence_retrieval", retrieval_values, retrieval_consistent)
         )
 
     if any(check.consistent is None for check in checks):

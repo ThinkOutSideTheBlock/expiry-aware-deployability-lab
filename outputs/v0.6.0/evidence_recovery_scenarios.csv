@@ -1,0 +1,9 @@
+scenario,expected_status,retrieval_status,evidence_status,application_attempts,failed_request_transmissions,request_transport_sends,archive_retrieval_requests,verified,decision_status
+verified,verified,verified,available,1,0,1,1,True,not_decided
+transient_retry,verified,verified,available,2,0,2,2,True,not_decided
+expired,expired,expired,unavailable,1,0,1,1,False,not_decided
+missing,missing,missing,unavailable,1,0,1,0,False,not_decided
+corrupted,corrupted,corrupted,unavailable,1,0,1,1,False,not_decided
+identity_mismatch,identity_mismatch,identity_mismatch,unavailable,1,0,1,1,False,not_decided
+transport_exhausted,retry_exhausted,retry_exhausted,unavailable,3,3,3,0,False,not_decided
+delayed_response,verified,verified,available,2,0,2,2,True,not_decided

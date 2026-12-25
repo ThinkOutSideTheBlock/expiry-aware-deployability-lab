@@ -1,0 +1,37 @@
+{
+  "all_verified_flags_match_status": true,
+  "application_retry_policy": {
+    "backoff_days": [
+      1,
+      2
+    ],
+    "max_attempts": 3,
+    "timeout_days": 2
+  },
+  "expected_status_match": true,
+  "limitations": [
+    "synthetic evidence bytes and deterministic event time",
+    "SHA-256 equality is not authenticity or legal admissibility",
+    "no production archive, key management, or network claim"
+  ],
+  "scenario_count": 8,
+  "scenario_names": [
+    "verified",
+    "transient_retry",
+    "expired",
+    "missing",
+    "corrupted",
+    "identity_mismatch",
+    "transport_exhausted",
+    "delayed_response"
+  ],
+  "stage": "v0.6.0",
+  "status_counts": {
+    "corrupted": 1,
+    "expired": 1,
+    "identity_mismatch": 1,
+    "missing": 1,
+    "retry_exhausted": 1,
+    "verified": 3
+  }
+}

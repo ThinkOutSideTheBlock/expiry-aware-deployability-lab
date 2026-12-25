@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
@@ -126,6 +127,16 @@ def write_markdown(catalog: dict[str, Any], path: Path) -> None:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=OUTPUT_DIR,
+        help="directory for generated mapping evidence",
+    )
+    args = parser.parse_args()
+    output_dir = args.output_dir.resolve()
+
     missing = [path for path in MODEL_SOURCE_PATHS if not (PROJECT_ROOT / path).is_file()]
     if missing:
         print("FAIL missing audited model/reference source files:")
@@ -142,12 +153,12 @@ def main() -> int:
 
     source_hashes = {path: sha256_file(PROJECT_ROOT / path) for path in MODEL_SOURCE_PATHS}
     catalog["source_sha256"] = source_hashes
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
 
-    json_path = OUTPUT_DIR / "reference_model_mapping.json"
-    csv_path = OUTPUT_DIR / "reference_observation_mapping.csv"
-    md_path = OUTPUT_DIR / "REFERENCE_MODEL_MAPPING_RESULT.md"
-    manifest_path = OUTPUT_DIR / "reference_model_mapping_manifest.json"
+    json_path = output_dir / "reference_model_mapping.json"
+    csv_path = output_dir / "reference_observation_mapping.csv"
+    md_path = output_dir / "REFERENCE_MODEL_MAPPING_RESULT.md"
+    manifest_path = output_dir / "reference_model_mapping_manifest.json"
 
     json_path.write_text(json.dumps(catalog, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     fields = [
@@ -212,7 +223,11 @@ def main() -> int:
     print("PASS JSON/CSV/Markdown evidence generated and re-read")
     print("OVERALL RESULT: PASS")
     for path in (json_path, csv_path, md_path, manifest_path):
-        print(path.relative_to(PROJECT_ROOT))
+        try:
+            display_path = path.relative_to(PROJECT_ROOT)
+        except ValueError:
+            display_path = path
+        print(display_path)
     return 0
 
 

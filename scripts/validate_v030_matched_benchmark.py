@@ -7,8 +7,12 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 
 import pandas as pd
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+HISTORICAL_EVENT_ENGINE_REF = "18db0544ce115ac02b83bce1acb6e9fa19f6b91b"
 
 REQUIRED_COLUMNS = {
     "scenario",
@@ -36,7 +40,7 @@ def check(name: str, passed: bool, detail: str = "") -> bool:
     return passed
 
 
-def validate(output_dir: Path) -> bool:
+def validate(output_dir: Path, *, historical_git: bool = False) -> bool:
     claims_path = output_dir / "matched_claims.csv"
     summary_path = output_dir / "matched_summary.csv"
     manifest_path = output_dir / "run_manifest.json"
@@ -124,19 +128,48 @@ def validate(output_dir: Path) -> bool:
         "source_worktree_dirty" in manifest and "source_branch" in manifest,
     )
     source_hashes_match = bool(source_hashes)
-    for relative_path, expected_hash in source_hashes.items():
-        source_path = Path(relative_path)
-        if not source_path.is_file():
-            source_hashes_match = False
-            break
-        actual_hash = hashlib.sha256(source_path.read_bytes()).hexdigest()
-        if actual_hash != expected_hash:
-            source_hashes_match = False
-            break
-    passed &= check(
-        "manifest source fingerprints match current files",
-        source_hashes_match,
-    )
+    if historical_git:
+        source_refs = tuple(
+            ref
+            for ref in (manifest.get("source_git_commit"), HISTORICAL_EVENT_ENGINE_REF)
+            if isinstance(ref, str) and ref
+        )
+        for relative_path, expected_hash in source_hashes.items():
+            matched = False
+            for source_ref in source_refs:
+                result = subprocess.run(
+                    [
+                        "git",
+                        "-c",
+                        f"safe.directory={PROJECT_ROOT}",
+                        "show",
+                        f"{source_ref}:{relative_path}",
+                    ],
+                    cwd=PROJECT_ROOT,
+                    capture_output=True,
+                    check=False,
+                )
+                if result.returncode == 0:
+                    actual_hash = hashlib.sha256(result.stdout).hexdigest()
+                    if actual_hash == expected_hash:
+                        matched = True
+                        break
+            if not matched:
+                source_hashes_match = False
+                break
+        source_fingerprint_label = "manifest source fingerprints match historical Git blobs"
+    else:
+        for relative_path, expected_hash in source_hashes.items():
+            source_path = PROJECT_ROOT / relative_path
+            if not source_path.is_file():
+                source_hashes_match = False
+                break
+            actual_hash = hashlib.sha256(source_path.read_bytes()).hexdigest()
+            if actual_hash != expected_hash:
+                source_hashes_match = False
+                break
+        source_fingerprint_label = "manifest source fingerprints match current files"
+    passed &= check(source_fingerprint_label, source_hashes_match)
     return bool(passed)
 
 
@@ -146,9 +179,17 @@ def main() -> int:
         "--input-dir",
         default="outputs/v0.3.0-matched-benchmark",
     )
+    parser.add_argument(
+        "--historical-git",
+        action="store_true",
+        help=(
+            "verify recorded source hashes against the historical Git blobs; "
+            "use after later releases have changed shared source files"
+        ),
+    )
     args = parser.parse_args()
     print("===== v0.3.0 MATCHED BENCHMARK VALIDATION =====")
-    passed = validate(Path(args.input_dir))
+    passed = validate(Path(args.input_dir), historical_git=args.historical_git)
     print("OVERALL RESULT: " + ("PASS" if passed else "FAIL"))
     return 0 if passed else 1
 
