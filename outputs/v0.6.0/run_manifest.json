@@ -1,0 +1,71 @@
+{
+  "environment": {
+    "implementation": "CPython",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5"
+  },
+  "git": {
+    "branch": "feature/v0.6.0-evidence-recovery",
+    "code_commit": "2698f54b2dc2299a39a5c59517b58344977bd42f",
+    "dirty_paths": [],
+    "working_tree_dirty": false
+  },
+  "manifest_schema": "expiry-lab-stage-run-v1",
+  "outputs": {
+    "evidence_recovery_scenarios.csv": {
+      "bytes": 759,
+      "sha256": "53a7df416f05a9bb6ac479481e07624a6ab2531c45936e97cf98cd7b4c13fd6d"
+    },
+    "evidence_recovery_summary.json": {
+      "bytes": 807,
+      "sha256": "22d72e3984bb6e0d7392650c38bd00e62796645aca917977d35afe9b8432a404"
+    }
+  },
+  "retrieval_policy": {
+    "backoff_days": [
+      1,
+      2
+    ],
+    "digest": "SHA-256 over exact evidence bytes",
+    "max_attempts": 3,
+    "timeout_days": 2
+  },
+  "stage": "v0.6.0",
+  "summary": {
+    "all_verified_flags_match_status": true,
+    "application_retry_policy": {
+      "backoff_days": [
+        1,
+        2
+      ],
+      "max_attempts": 3,
+      "timeout_days": 2
+    },
+    "expected_status_match": true,
+    "limitations": [
+      "synthetic evidence bytes and deterministic event time",
+      "SHA-256 equality is not authenticity or legal admissibility",
+      "no production archive, key management, or network claim"
+    ],
+    "scenario_count": 8,
+    "scenario_names": [
+      "verified",
+      "transient_retry",
+      "expired",
+      "missing",
+      "corrupted",
+      "identity_mismatch",
+      "transport_exhausted",
+      "delayed_response"
+    ],
+    "stage": "v0.6.0",
+    "status_counts": {
+      "corrupted": 1,
+      "expired": 1,
+      "identity_mismatch": 1,
+      "missing": 1,
+      "retry_exhausted": 1,
+      "verified": 3
+    }
+  }
+}
