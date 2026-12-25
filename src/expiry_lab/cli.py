@@ -27,6 +27,11 @@ def build_parser() -> argparse.ArgumentParser:
         prog="expiry-lab",
         description="Run the expiry-aware tokenized receivables deployability experiment.",
     )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
+    )
     parser.add_argument("--claims", type=int, default=5_000, help="Claims per replication")
     parser.add_argument("--seeds", type=int, default=10, help="Number of paired replications")
     parser.add_argument(
