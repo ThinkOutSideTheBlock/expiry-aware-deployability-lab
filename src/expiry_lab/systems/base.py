@@ -4,7 +4,12 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 
-from expiry_lab.event_engine import EventEnvelope, EventLoop, MessageTransport
+from expiry_lab.event_engine import (
+    EventEnvelope,
+    EventLoop,
+    MessageTransport,
+    TransmissionResult,
+)
 
 EventHandler = Callable[[EventEnvelope, EventLoop], None]
 
@@ -28,8 +33,8 @@ class SystemAdapter:
         event_type: str,
         target_system: str,
         payload: dict[str, object],
-    ) -> None:
-        """Emit a new target-specific envelope causally linked to ``cause``."""
+    ) -> TransmissionResult:
+        """Emit a target-specific envelope and return its transport outcome."""
         now = self.event_loop.current_time
         outbound = EventEnvelope(
             event_id=f"{cause.event_id}::{event_type}::{target_system}",
@@ -46,13 +51,13 @@ class SystemAdapter:
             ),
             payload=payload,
         )
-        self.transport.send(outbound, self.event_loop)
+        return self.transport.send(outbound, self.event_loop)
 
 
 def require_int(payload: Mapping[str, object], key: str, *, minimum: int = 0) -> int:
     """Read an integer field from an event payload with strict bool handling."""
     try:
-        value = payload[key]  # type: ignore[index]
+        value = payload[key]
     except (KeyError, TypeError) as exc:
         raise ValueError(f"missing required integer payload field: {key}") from exc
     if isinstance(value, bool) or not isinstance(value, int):
@@ -65,7 +70,7 @@ def require_int(payload: Mapping[str, object], key: str, *, minimum: int = 0) ->
 def require_text(payload: Mapping[str, object], key: str) -> str:
     """Read a non-empty string field from an event payload."""
     try:
-        value = payload[key]  # type: ignore[index]
+        value = payload[key]
     except (KeyError, TypeError) as exc:
         raise ValueError(f"missing required text payload field: {key}") from exc
     if not isinstance(value, str) or not value.strip():
@@ -78,7 +83,7 @@ def require_amount(payload: Mapping[str, object], key: str = "amount") -> float:
     import math
 
     try:
-        value = payload[key]  # type: ignore[index]
+        value = payload[key]
     except (KeyError, TypeError) as exc:
         raise ValueError(f"missing required amount payload field: {key}") from exc
     if isinstance(value, bool) or not isinstance(value, (int, float)):

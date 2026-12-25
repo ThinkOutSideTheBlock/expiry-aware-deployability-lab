@@ -2,15 +2,20 @@
 
 from __future__ import annotations
 
+import base64
+import hashlib
+
 from expiry_lab.event_engine import (
     EventEnvelope,
     EventLoop,
     MessageTransport,
     RunResult,
     SimTime,
+    TransmissionResult,
 )
 
 from .adjudication import AdjudicationSystem
+from .evidence import EvidenceRetrievalPolicy
 from .evidence_archive import EvidenceArchiveSystem
 from .payment import PaymentSystem
 from .reconciliation import ReconciliationReport, reconcile_claim
@@ -38,14 +43,19 @@ class MultiSystemRuntime:
     through its registered handler.
     """
 
-    def __init__(self, event_loop: EventLoop, transport: MessageTransport) -> None:
+    def __init__(
+        self,
+        event_loop: EventLoop,
+        transport: MessageTransport,
+        retrieval_policy: EvidenceRetrievalPolicy | None = None,
+    ) -> None:
         self.event_loop = event_loop
         self.transport = transport
         self.servicing = ServicingSystem(event_loop, transport)
         self.payment = PaymentSystem(event_loop, transport)
         self.token_enforcement = TokenEnforcementSystem(event_loop, transport)
         self.evidence_archive = EvidenceArchiveSystem(event_loop, transport)
-        self.adjudication = AdjudicationSystem(event_loop, transport)
+        self.adjudication = AdjudicationSystem(event_loop, transport, retrieval_policy)
 
     def _send_command(
         self,
@@ -57,7 +67,7 @@ class MultiSystemRuntime:
         at: SimTime,
         payload: dict[str, object],
         idempotency_key: str,
-    ) -> None:
+    ) -> TransmissionResult:
         if at < self.event_loop.current_time:
             raise ValueError("command time cannot precede the event loop current time")
         event = EventEnvelope(
@@ -72,7 +82,7 @@ class MultiSystemRuntime:
             idempotency_key=idempotency_key,
             payload=payload,
         )
-        self.transport.send(event, self.event_loop)
+        return self.transport.send(event, self.event_loop)
 
     def issue_claim(
         self,
@@ -84,14 +94,45 @@ class MultiSystemRuntime:
         evidence_available_until_day: int,
         amount: float,
         evidence_id: str,
+        evidence_version: int = 1,
+        evidence_content: bytes | None = None,
+        evidence_transient_failures: int = 0,
     ) -> None:
-        """Broadcast claim terms as separate target-specific envelopes."""
+        """Broadcast claim terms and a separately committed evidence artifact.
+
+        When no byte sequence is supplied, a deterministic synthetic fixture is
+        generated from the claim/evidence identity for backwards-compatible
+        examples. Research scenarios should pass their exact evidence bytes.
+        """
+        if not isinstance(evidence_id, str) or not evidence_id.strip():
+            raise ValueError("evidence_id must be a non-empty string")
+        if isinstance(evidence_version, bool) or not isinstance(evidence_version, int):
+            raise TypeError("evidence_version must be an integer")
+        if evidence_version < 1:
+            raise ValueError("evidence_version must be positive")
+        if isinstance(evidence_transient_failures, bool) or not isinstance(
+            evidence_transient_failures, int
+        ):
+            raise TypeError("evidence_transient_failures must be an integer")
+        if evidence_transient_failures < 0:
+            raise ValueError("evidence_transient_failures cannot be negative")
+        if evidence_content is None:
+            evidence_content = (
+                f"synthetic-evidence:{claim_id}:{evidence_id}:v{evidence_version}"
+            ).encode("utf-8")
+        if not isinstance(evidence_content, bytes):
+            raise TypeError("evidence_content must be bytes when supplied")
+        evidence_sha256 = hashlib.sha256(evidence_content).hexdigest()
         payload: dict[str, object] = {
             "due_day": due_day,
             "operational_expiry_day": operational_expiry_day,
             "evidence_available_until_day": evidence_available_until_day,
             "amount": amount,
             "evidence_id": evidence_id,
+            "evidence_version": evidence_version,
+            "evidence_sha256": evidence_sha256,
+            "evidence_content_b64": base64.b64encode(evidence_content).decode("ascii"),
+            "evidence_transient_failures": evidence_transient_failures,
         }
         for target in SYSTEM_NAMES:
             self._send_command(
