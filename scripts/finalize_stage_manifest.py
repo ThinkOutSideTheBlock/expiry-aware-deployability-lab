@@ -9,14 +9,13 @@ import json
 from pathlib import Path
 import platform
 import subprocess
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def git(*args: str) -> str:
     completed = subprocess.run(
-        ["git", f"-c", f"safe.directory={ROOT}", *args],
+        ["git", "-c", f"safe.directory={ROOT}", *args],
         cwd=ROOT,
         check=True,
         capture_output=True,
