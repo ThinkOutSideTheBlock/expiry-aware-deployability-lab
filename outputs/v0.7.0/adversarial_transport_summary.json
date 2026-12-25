@@ -1,0 +1,23 @@
+{
+  "all_scenarios_at_most_once": true,
+  "all_scenarios_reproducible": true,
+  "limitations": [
+    "logical-day transport abstraction, not packet-level network simulation",
+    "correlated outages are deterministic inclusive windows, not empirical outage estimates",
+    "no Byzantine sender, cryptographic authentication, consensus, or production availability claim"
+  ],
+  "messages_per_scenario": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+  ],
+  "scenario_count": 6,
+  "stage": "v0.7.0",
+  "total_duplicate_deliveries_dropped": 23,
+  "total_handlers_processed": 159,
+  "total_messages": 192,
+  "total_transport_failures": 235
+}

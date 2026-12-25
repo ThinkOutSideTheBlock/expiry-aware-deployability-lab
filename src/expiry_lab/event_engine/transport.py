@@ -42,6 +42,7 @@ class TransportConfig:
     retry_delay_days: int = 1
     max_retries: int = 0
     seed: int = 0
+    outage_windows: tuple[tuple[int, int], ...] = ()
 
     def __post_init__(self) -> None:
         integer_fields = {
@@ -66,6 +67,21 @@ class TransportConfig:
             raise ValueError("retry_delay_days must be positive")
         if self.max_retries < 0:
             raise ValueError("max_retries cannot be negative")
+        if not isinstance(self.outage_windows, tuple):
+            raise TypeError("outage_windows must be a tuple of (start_day, end_day) pairs")
+        for window in self.outage_windows:
+            if not isinstance(window, tuple) or len(window) != 2:
+                raise ValueError("each outage window must be a (start_day, end_day) pair")
+            start_day, end_day = window
+            if (
+                isinstance(start_day, bool)
+                or not isinstance(start_day, int)
+                or isinstance(end_day, bool)
+                or not isinstance(end_day, int)
+            ):
+                raise TypeError("outage window boundaries must be integers")
+            if start_day < 0 or end_day < start_day:
+                raise ValueError("outage windows must be non-negative and ordered")
 
         for field_name, probability in (
             ("duplicate_probability", self.duplicate_probability),
@@ -164,11 +180,16 @@ class MessageTransport:
                 phase=attempt_start.phase,
             )
 
-            failed = (
+            correlated_outage = any(
+                start_day <= attempt_arrival.day <= end_day
+                for start_day, end_day in self.config.outage_windows
+            )
+            independent_failure = (
                 self._rng.random() < self.config.failure_probability
                 if self.config.failure_probability > 0.0
                 else False
             )
+            failed = correlated_outage or independent_failure
             if failed:
                 attempts.append(
                     DeliveryAttempt(
