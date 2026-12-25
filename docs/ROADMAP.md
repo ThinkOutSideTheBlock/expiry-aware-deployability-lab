@@ -14,7 +14,7 @@ The project is a reproducible scenario simulator for expiry-aware deployability 
 | v0.6.0 | Evidence identity, byte integrity, bounded retrieval retry, reconciliation | Released; stage manifest and scenario outputs verified |
 | v0.7.0 | Adversarial delivery matrix, correlated outage, repeatability | Released; six-scenario matrix and manifest verified |
 | v0.8.0 | Conditional privacy increment | Skipped: no specific testable privacy gap established |
-| v1.0.0 | Integrated package, documentation, regression, and release artifacts | Final release stage |
+| v1.0.0 | Integrated package, documentation, regression, and release artifacts | Release candidate assembled; remote publication remains an owner-controlled step |
 
 ## Stage sequence and Git policy
 
@@ -47,5 +47,6 @@ The authoritative stage gates are maintained in the versioned documents:
 - [`v0.7.0 design`](V0.7.0_ADVERSARIAL_RESILIENCE_DESIGN.md) and [`acceptance`](V0.7.0_ACCEPTANCE_CHECKLIST.md)
 - [`v0.8.0 decision`](V0.8.0_STAGE_DECISION.md)
 - [`v1.0.0 release checklist`](V1.0.0_RELEASE_CHECKLIST.md)
+- [`release and bundle instructions`](RELEASE.md)
 
 The historical current-position paragraph in the v0.2 checklist refers only to the initial v0.2 checkpoint; it is not a description of the current repository state.

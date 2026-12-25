@@ -1,0 +1,13 @@
+include README.md
+include CHANGELOG.md
+include CITATION.cff
+include LICENSE
+include Makefile
+include pyproject.toml
+include .github/workflows/ci.yml
+recursive-include docs *.md
+recursive-include experiments *.md *.sol
+recursive-include scripts *.py
+recursive-include tests *.py
+recursive-include outputs *.csv *.json *.md *.png *.log
+prune outputs/smoke
