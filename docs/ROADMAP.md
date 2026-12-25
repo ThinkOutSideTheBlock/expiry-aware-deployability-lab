@@ -11,7 +11,7 @@ The project is a reproducible scenario simulator for expiry-aware deployability 
 | v0.3.0 | Five-system event simulator, transport, lifecycle, reconciliation | Released; frozen historical outputs |
 | v0.4.0 | Reference fixtures, cancellation callbacks, partial fulfilment, mapping | Released; frozen reference outputs |
 | v0.5.0 | Economic cost incidence and incentive-response proxies | Released; 30-seed main and sponsorship-sensitivity outputs |
-| v0.6.0 | Evidence identity, byte integrity, bounded retrieval retry, reconciliation | Current development stage |
+| v0.6.0 | Evidence identity, byte integrity, bounded retrieval retry, reconciliation | Released; stage manifest and scenario outputs verified |
 | v0.7.0 | Adversarial delivery matrix, correlated outage, repeatability | Next stage |
 | v0.8.0 | Conditional privacy increment | Skipped: no specific testable privacy gap established |
 | v1.0.0 | Integrated package, documentation, regression, and release artifacts | Final release stage |
