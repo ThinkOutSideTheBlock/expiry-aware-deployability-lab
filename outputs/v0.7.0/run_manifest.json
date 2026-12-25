@@ -1,0 +1,53 @@
+{
+  "environment": {
+    "implementation": "CPython",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5"
+  },
+  "git": {
+    "branch": "feature/v0.7.0-adversarial-resilience",
+    "code_commit": "f28781d84beec392f29b86dcde3b011775ba557a",
+    "dirty_paths": [],
+    "working_tree_dirty": false
+  },
+  "manifest_schema": "expiry-lab-stage-run-v1",
+  "outputs": {
+    "adversarial_transport_matrix.csv": {
+      "bytes": 1915,
+      "sha256": "0f330e5d17d034f6fe2b13b0f75262c165559e436384a34bb5740fa071a88ecc"
+    },
+    "adversarial_transport_summary.json": {
+      "bytes": 640,
+      "sha256": "65f3513ac495f9e582333f569be0def55d5d73c12cea9724ad2a3726b0a71198"
+    }
+  },
+  "stage": "v0.7.0",
+  "summary": {
+    "all_scenarios_at_most_once": true,
+    "all_scenarios_reproducible": true,
+    "limitations": [
+      "logical-day transport abstraction, not packet-level network simulation",
+      "correlated outages are deterministic inclusive windows, not empirical outage estimates",
+      "no Byzantine sender, cryptographic authentication, consensus, or production availability claim"
+    ],
+    "messages_per_scenario": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+    ],
+    "scenario_count": 6,
+    "stage": "v0.7.0",
+    "total_duplicate_deliveries_dropped": 23,
+    "total_handlers_processed": 159,
+    "total_messages": 192,
+    "total_transport_failures": 235
+  },
+  "transport_matrix": {
+    "messages_per_scenario": 32,
+    "outage_window_semantics": "inclusive arrival-day windows",
+    "scenario_count": 6
+  }
+}
