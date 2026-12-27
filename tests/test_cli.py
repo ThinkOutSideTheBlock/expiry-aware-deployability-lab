@@ -12,4 +12,4 @@ def test_cli_reports_package_version(capsys: pytest.CaptureFixture[str]) -> None
         build_parser().parse_args(["--version"])
 
     assert result.value.code == 0
-    assert capsys.readouterr().out.strip() == "expiry-lab 1.0.0"
+    assert capsys.readouterr().out.strip() == "expiry-lab 1.0.1"

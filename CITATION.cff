@@ -5,5 +5,5 @@ type: software
 authors:
   - family-names: Khoshakhlagh
     given-names: Sajjad
-version: 1.0.0
-date-released: 2026-12-25
+version: 1.0.1
+date-released: 2026-12-27

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "expiry-aware-deployability-lab"
-version = "1.0.0"
+version = "1.0.1"
 description = "Reproducible simulation of expiry, evidence retrieval, and deployment trade-offs for tokenized receivables"
 readme = "README.md"
 requires-python = ">=3.10"

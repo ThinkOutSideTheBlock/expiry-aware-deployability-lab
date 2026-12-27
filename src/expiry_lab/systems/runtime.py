@@ -123,26 +123,48 @@ class MultiSystemRuntime:
         if not isinstance(evidence_content, bytes):
             raise TypeError("evidence_content must be bytes when supplied")
         evidence_sha256 = hashlib.sha256(evidence_content).hexdigest()
-        payload: dict[str, object] = {
-            "due_day": due_day,
-            "operational_expiry_day": operational_expiry_day,
-            "evidence_available_until_day": evidence_available_until_day,
-            "amount": amount,
-            "evidence_id": evidence_id,
-            "evidence_version": evidence_version,
-            "evidence_sha256": evidence_sha256,
-            "evidence_content_b64": base64.b64encode(evidence_content).decode("ascii"),
-            "evidence_transient_failures": evidence_transient_failures,
+        # Each subsystem receives only the fields required for its local projection.
+        # Evidence bytes are sent to the archive only; adjudication receives the
+        # independently recorded identity and commitment, not the artifact itself.
+        payloads: dict[str, dict[str, object]] = {
+            "servicing": {
+                "due_day": due_day,
+                "operational_expiry_day": operational_expiry_day,
+                "amount": amount,
+            },
+            "payment": {
+                "due_day": due_day,
+                "amount": amount,
+            },
+            "token_enforcement": {
+                "operational_expiry_day": operational_expiry_day,
+            },
+            "evidence_archive": {
+                "evidence_id": evidence_id,
+                "evidence_version": evidence_version,
+                "evidence_sha256": evidence_sha256,
+                "evidence_content_b64": base64.b64encode(evidence_content).decode("ascii"),
+                "evidence_available_until_day": evidence_available_until_day,
+                "evidence_transient_failures": evidence_transient_failures,
+            },
+            "adjudication": {
+                "evidence_id": evidence_id,
+                "evidence_version": evidence_version,
+                "evidence_sha256": evidence_sha256,
+            },
         }
         for target in SYSTEM_NAMES:
+            is_archive = target == "evidence_archive"
+            event_type = "evidence.archive_stored" if is_archive else "claim.issued"
+            idempotency_type = "evidence.archive_stored" if is_archive else "claim.issued"
             self._send_command(
                 event_id=f"claim-issued:{claim_id}:{target}",
-                event_type="claim.issued",
+                event_type=event_type,
                 claim_id=claim_id,
                 target_system=target,
                 at=at,
-                payload=payload,
-                idempotency_key=f"claim.issued:{claim_id}",
+                payload=payloads[target],
+                idempotency_key=f"{idempotency_type}:{claim_id}",
             )
 
     def request_payment_settlement(

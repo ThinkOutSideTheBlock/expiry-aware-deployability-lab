@@ -1,6 +1,6 @@
 # Expiry-Aware Deployability Lab for Tokenized Receivables
 
-**Version:** 1.0.0 | **Status:** independent research simulation software
+**Version:** 1.0.1 | **Status:** independent research simulation software
 
 A reproducible research simulator for expiry-aware deployability in tokenized receivables. The project combines a seeded Monte Carlo model with a deterministic, event-driven model of servicing, payment, token enforcement, evidence archiving, adjudication, economic cost incidence, and evidence-retrieval failure handling.
 
@@ -47,6 +47,8 @@ A deterministic logical-day event queue and message transport model delayed, reo
 
 At claim issuance, the runtime records an evidence identity `(claim_id, evidence_id, evidence_version)` and a SHA-256 commitment over the exact supplied bytes. Adjudication recomputes the digest from returned bytes and checks the identity, version, and commitment before treating evidence as verified. Application retries use a stable logical request ID and a unique attempt ID for each attempt; transport retries remain separate.
 
+Claim-issuance messages are recipient-scoped. Servicing, payment, and token enforcement receive only the fields needed for their local projections. The archive receives the evidence bytes and retention metadata; adjudication receives the evidence identity, version, and commitment, but not the artifact bytes. During retrieval, the archive returns the bytes only to adjudication for requester-side verification. This is a simulator data-flow boundary, not a production access-control guarantee.
+
 Only verified evidence can authorize an evidence-dependent adjudication or prospective recovery. The default application retry policy is three attempts, a two-logical-day timeout, and backoffs of one and two days. The policy is configurable and recorded in the stage manifest.
 
 SHA-256 equality demonstrates byte equality to a separately recorded commitment. It does **not** prove artifact authenticity, authorship, source identity, legal admissibility, or production security.
@@ -68,6 +70,7 @@ The v0.7 matrix adds inclusive correlated outage windows alongside latency, dupl
 | v0.7.0 | Adversarial delivery resilience | Six deterministic stress scenarios covering latency, duplicates, independent failures, correlated outages, and combined stress. |
 | v0.8.0 | Conditional privacy stage | Skipped: no specific, testable privacy gap and defensible design were established. No privacy-preserving claim is made. |
 | v1.0.0 | Integrated research software release | Consolidated package metadata, documentation, release checks, historical validation, stage manifests, and reproducible outputs. |
+| v1.0.1 | Recipient-scoped evidence issuance patch | Recipient-specific claim payloads; evidence bytes sent only to the archive at issuance; regression coverage. |
 
 The detailed scope and acceptance records are in [`docs/ROADMAP.md`](docs/ROADMAP.md) and the versioned documents under [`docs/`](docs/).
 

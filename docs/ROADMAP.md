@@ -14,7 +14,8 @@ The project is a reproducible scenario simulator for expiry-aware deployability 
 | v0.6.0 | Evidence identity, byte integrity, bounded retrieval retry, reconciliation | Released; stage manifest and scenario outputs verified |
 | v0.7.0 | Adversarial delivery matrix, correlated outage, repeatability | Released; six-scenario matrix and manifest verified |
 | v0.8.0 | Conditional privacy increment | Skipped: no specific testable privacy gap established |
-| v1.0.0 | Integrated package, documentation, regression, and release artifacts | Release candidate assembled; remote publication remains an owner-controlled step |
+| v1.0.0 | Integrated package, documentation, regression, and release artifacts | Published on main; original tag preserved. The tag's initial CI lint failure was corrected in the subsequent main commit. |
+| v1.0.1 | Recipient-scoped evidence issuance patch | Prepared on `fix/v1.0.1-claim-issuance-data-scope`; release awaits full verification and publication |
 
 ## Stage sequence and Git policy
 
@@ -26,6 +27,7 @@ Actual branch names used:
 - `feature/v0.6.0-evidence-recovery`
 - `feature/v0.7.0-adversarial-resilience`
 - `release/v1.0.0`
+- `fix/v1.0.1-claim-issuance-data-scope`
 
 The repository owner performs GitHub push, merge, and publication operations. A generated Git bundle preserves local refs and history for import/review; it does not itself publish to GitHub.
 

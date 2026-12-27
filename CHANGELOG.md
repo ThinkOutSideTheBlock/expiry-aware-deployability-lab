@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1 — 2026-12-27
+
+Recipient-scoped evidence issuance.
+
+- Send evidence content and retention metadata only to the evidence archive during claim issuance.
+- Send evidence identity, version, and the independently recorded SHA-256 commitment to adjudication without sending artifact bytes.
+- Keep servicing, payment, and token-enforcement issuance payloads limited to their local state requirements.
+- Add a regression test that inspects outbound issuance envelopes and verifies the evidence-byte boundary.
+- Preserve the v1.0.0 tag and all historical benchmark outputs.
+
 ## 1.0.0 — 2026-12-25
 
 Integrated research software release.

@@ -40,10 +40,10 @@ class EvidenceArchiveSystem(SystemAdapter):
     def __init__(self, event_loop: EventLoop, transport: MessageTransport) -> None:
         super().__init__(event_loop, transport)
         self.records: dict[str, EvidenceRecordState] = {}
-        self._register("claim.issued", self._on_claim_issued)
+        self._register("evidence.archive_stored", self._on_archive_stored)
         self._register("evidence.requested", self._on_evidence_requested)
 
-    def _on_claim_issued(self, event: EventEnvelope, _: EventLoop) -> None:
+    def _on_archive_stored(self, event: EventEnvelope, _: EventLoop) -> None:
         content_b64 = require_text(event.payload, "evidence_content_b64")
         try:
             content = base64.b64decode(content_b64, validate=True)

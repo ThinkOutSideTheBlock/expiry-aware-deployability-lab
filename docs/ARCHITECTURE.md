@@ -38,3 +38,17 @@ flowchart TD
 - The project is Python-first by design: the current question is deployment
   scenario and economic evaluation. A chain-specific Solidity fixture would be
   a separate later validation task, not a substitute for the policy model.
+
+## Claim-issuance data boundaries
+
+Claim-issuance payloads are constructed separately for each receiving subsystem.
+
+| Recipient | Issuance fields | Evidence bytes |
+|---|---|---|
+| Servicing | Due day, operational expiry, and amount | Not sent |
+| Payment | Due day and amount | Not sent |
+| Token enforcement | Operational expiry | Not sent |
+| Evidence archive | Evidence ID, version, SHA-256 commitment, exact bytes, and retention metadata | Stored here |
+| Adjudication | Evidence ID, version, and SHA-256 commitment | Not sent at issuance |
+
+When a retrieval request is processed, the archive returns the artifact bytes to adjudication for independent digest verification. These boundaries limit unnecessary payload propagation inside the simulator; they are not production access controls, encryption, or a confidentiality guarantee.
